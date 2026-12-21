@@ -1,4 +1,6 @@
 import { useEffect, useMemo } from 'react'
+import { Stack, Typography } from '@mui/material'
+import { useTranslation } from 'react-i18next'
 import { Election } from "@equal-vote/star-vote-shared/domain_model/Election"
 import useAuthSession from '../AuthSessionContextProvider';
 import { useClaimElection, useGetElections } from '../../hooks/useAPI';
@@ -12,6 +14,8 @@ import { useCookie } from '~/hooks/useCookie';
 const ElectionsYouManage = () => {
     const navigate = useNavigate();
     const authSession = useAuthSession()
+    const loggedIn = authSession.isLoggedIn()
+    const { t } = useTranslation()
     const { setSnack } = useSnackbar()
 
     const { data, isPending, makeRequest: fetchElections } = useGetElections()
@@ -23,7 +27,7 @@ const ElectionsYouManage = () => {
 
     // Claim and fetch are in the same useEffect so that we can guarantee the correct sequence
     useEffect(() => {
-        if(!authSession.isLoggedIn()) return;
+        if (!loggedIn) return;
         if(electionToClaim && !claimKey){
             setElectionToClaim('');
         }
@@ -42,7 +46,7 @@ const ElectionsYouManage = () => {
             return;
         }
         fetchElections();
-    },[authSession.isLoggedIn(), electionToClaim])
+    }, [loggedIn, electionToClaim])
 
     const userEmail = authSession.getIdField('email')
     const id = authSession.getIdField('sub')
@@ -74,11 +78,21 @@ const ElectionsYouManage = () => {
         }
     }, [data]);
             
+    if (!loggedIn && !authSession.isRestoringSession) {
+        return (
+            <Stack component="main" spacing={2} sx={{ alignItems: 'center', textAlign: 'center', px: 2, py: 6 }}>
+                <Typography component="h1" variant="h4">{t('nav.my_elections')}</Typography>
+                <Typography>{t('manage_elections.sign_in_prompt')}</Typography>
+                <PrimaryButton onClick={authSession.openLogin}>{t('nav.sign_in')}</PrimaryButton>
+            </Stack>
+        )
+    }
+
     return <EnhancedTable
-        title='My Elections & Polls'
+        title={t('nav.my_elections')}
         headKeys={['title', 'update_date', 'election_state', 'start_time', 'end_time', 'description']}
-        isPending={isPending || !authSession.isLoggedIn() || electionToClaim}
-        pendingMessage='Loading Elections...'
+        isPending={authSession.isRestoringSession || isPending || Boolean(electionToClaim)}
+        pendingMessage={t('manage_elections.loading')}
         data={managedElectionsData}
         handleOnClick={(row) => navigate(`/${String(row.raw.election_id)}`)}
         defaultSortBy='update_date'

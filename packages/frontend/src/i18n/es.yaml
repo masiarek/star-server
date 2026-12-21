@@ -343,3 +343,11 @@ keyword:
 
   # This is used in tables and charts
   total: Total
+
+nav:
+  my_elections: Mis elecciones y encuestas
+  sign_in: Iniciar sesión
+
+manage_elections:
+  sign_in_prompt: Inicia sesión para ver y gestionar tus elecciones y encuestas.
+  loading: Cargando elecciones...

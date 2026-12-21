@@ -332,3 +332,11 @@ keyword:
 
   # This is used in tables and charts
   total: Total 
+
+nav:
+  my_elections: Minhas eleições e enquetes
+  sign_in: Entrar
+
+manage_elections:
+  sign_in_prompt: Entre para ver e gerenciar suas eleições e enquetes.
+  loading: Carregando eleições...

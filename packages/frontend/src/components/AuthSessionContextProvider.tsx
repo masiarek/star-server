@@ -1,8 +1,9 @@
 import {
     createContext,
     useContext,
+    useEffect,
+    useState,
 } from 'react';
-import { useEffect } from "react";
 import { useCookie } from "../hooks/useCookie";
 import jwt_decode from 'jwt-decode'
 const keycloakBaseUrl = process.env.REACT_APP_KEYCLOAK_URL;
@@ -26,6 +27,7 @@ const authConfig = keycloakAuthConfig;
 
 export interface IAuthSession {
     isLoggedIn: () => boolean
+    isRestoringSession: boolean
     openLogin: () => void
     openLogout: () => void
     getIdField: (fieldName: string) => string | null
@@ -38,10 +40,11 @@ export function AuthSessionContextProvider({ children }: { children: React.React
     const [, setAccessToken] = useCookie('access_token', null, 24 * 5)
     const [idToken, setIdToken] = useCookie('id_token', null, 24 * 5)
     const [refreshToken, setRefreshToken] = useCookie('refresh_token', null, 24 * 5)
+    const [isRestoringSession, setIsRestoringSession] = useState(true)
 
     const isLoggedIn = () => {
         // the backend uses the idToken to determine if the user is logged in, so it's a more accurate reference point
-        return idToken !== null
+        return Boolean(idToken)
     }
 
     const openLogin = () => {
@@ -79,10 +82,10 @@ export function AuthSessionContextProvider({ children }: { children: React.React
     }
 
     useEffect(() => {
-        refreshSession()
+        refreshSession().finally(() => setIsRestoringSession(false))
     }, [])
 
-    const refreshSession = () => {
+    const refreshSession = async () => {
         // This function refreshes our tokens (which we store as cookies)
         // There are 3 types of tokens
         //      Access Token: We'll use this to prove our authentication status on future requests 
@@ -130,7 +133,7 @@ export function AuthSessionContextProvider({ children }: { children: React.React
             // TODO: window.location works locally, but I should test on heroku to make sure it works there as well
             // Q: Why don't use just use window.location.origin?
             // A: origin includes the port (ex. http://localhost:3000), but I want to use the server port, so I reconstructing the first part (ex. http://localhost)
-            fetch(token_url, {
+            await fetch(token_url, {
                 method: 'POST',
                 // 'include' allows the backend to access the same cookies https://developers.google.com/web/updates/2015/03/introduction-to-fetch
                 credentials: 'include',
@@ -158,6 +161,7 @@ export function AuthSessionContextProvider({ children }: { children: React.React
         <AuthSessionContext.Provider
             value={{
                 isLoggedIn: isLoggedIn,
+                isRestoringSession,
                 openLogin: openLogin,
                 openLogout: openLogout,
                 getIdField: getIdField,

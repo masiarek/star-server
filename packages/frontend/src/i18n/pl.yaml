@@ -401,3 +401,11 @@ keyword:
 
   # This is used in tables and charts
   total: Suma
+
+nav:
+  my_elections: Moje wybory i ankiety
+  sign_in: Zaloguj się
+
+manage_elections:
+  sign_in_prompt: Zaloguj się, aby zobaczyć swoje wybory i ankiety oraz nimi zarządzać.
+  loading: Wczytywanie wyborów...

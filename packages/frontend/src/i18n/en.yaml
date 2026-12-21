@@ -446,6 +446,10 @@ nav:
   better_voting: Learn More
   beta_warning: This app is still being developed and bugs may exist. Please use the feedback button to help us improve.
 
+manage_elections:
+  sign_in_prompt: Sign in to view and manage your elections and polls.
+  loading: Loading Elections...
+
 # Footer (bottom of all pages)
 footer:
   project_title: BetterVoting
