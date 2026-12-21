@@ -27,9 +27,9 @@ If your link doesn't work, or you never received one, contact whoever is running
 
 What you're asked to do depends on the method the organiser chose, just follow the ballot instructions.
 
-**Score the candidates 0 to 5** (STAR Voting). Give every candidate a score. 5 means you support them most, 0 means not at all. **You are not ranking them** — you can give two candidates the same score if you genuinely like them the same, and doing so does not waste your vote.
+**Score candidates from 0 to 5 stars** (STAR Voting). Give your favourites 5 stars and your last choices 0 stars or leave them blank. Equal scores mean equal support. Even when several people will win, score each candidate just once.
 
-**Tick everyone you'd be happy with** (Approval Voting). Tick as many or as few as you like. Ticking a second candidate doesn't take anything away from your first.
+**Select everyone you'd be happy with** (Approval Voting). Even if only one person can win, you can approve of several candidates. Select a candidate again to clear your choice.
 
 **Put them in order** (Ranked Choice Voting, Ranked Robin, or STV). Rank them from favourite downwards. You don't have to rank everyone — rank as many as you have an opinion about. Some elections cap how many you can rank; the ballot will say.
 
@@ -38,7 +38,7 @@ What you're asked to do depends on the method the organiser chose, just follow t
 A few things you might notice, all of them normal:
 
 * **The candidates may be in a different order than on someone else's ballot.** Randomised order is on by default, so that being listed first isn't an advantage.
-* **You may have to confirm you've read the instructions** before the submit button becomes available.
+* **If the ballot is blurred**, read the instructions and check **I have read the instructions** to unlock it. You may see this checkbox again for the next race.
 * **You can leave a candidate blank.** A blank is identical to giving a 0 or whatever the minimum support would be for that voting method.
 
 ## Submitting

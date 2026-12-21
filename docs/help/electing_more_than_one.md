@@ -7,7 +7,9 @@ parent: BetterVoting Documentation
 
 # Electing More Than One Winner
 
-When a race has more than one seat, BetterVoting asks you a second question: **Basic** or **Proportional**. The difference matters!
+To fill three seats from one list of candidates, create **one race** with **three winners**. Choose **More than one** race when you need separate contests, such as president and treasurer.
+
+If you often fill the same number of seats, save the voting method and winner count in [Election Manager Preferences](election_manager_preferences.md). With **STAR Voting** and three winners, the form shows **STAR Voting with 3 Bloc winners**. **Bloc** is the name used in the summary for **Basic Multi-Winner**. Choose **Proportional STAR Voting** for proportional seats.
 
 **The one-sentence version:** Basic elects the strongest winners; Proportional elects a representative mix. They routinely produce completely different sets of winners from identical ballots.
 
@@ -16,6 +18,12 @@ When a race has more than one seat, BetterVoting asks you a second question: **B
 **Basic Multi-Winner** elects the first winner exactly as a single-winner race would, then repeats the whole process for the next seat, and again, until every seat is full.
 
 **Proportional Multi-Winner** works out a quota — roughly, how many supporters a candidate needs to earn one seat — and fills seats so that any group large enough to meet that quota wins one.
+
+## Reading the STAR Voting results
+
+For a basic three-seat race, use **1**, **2**, and **3** below the charts to see how each seat was filled. Each time, the two remaining candidates with the highest star totals go to a runoff. Each ballot counts for the finalist it scored higher. A winner leaves the field before the next seat is counted.
+
+For example, try a draft with one test ballot giving A 5 stars, B 4, C 3 and D 1. A beats B for the first seat, B beats C for the second, and C beats D for the third. If you try this with only three candidates, the last remaining candidate wins the third seat by default.
 
 ## Why the difference is not subtle
 

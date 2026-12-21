@@ -7,11 +7,13 @@ parent: BetterVoting Documentation
 
 # Ballot Options
 
-Several settings change what the ballot looks like and how voters interact with it. Most of them live on the **Settings** page of your election's admin panel; write-in candidates are enabled per race in the race editor. This page explains what each option does, what the voter sees, and when you would want it.
+To change how voters use a ballot, open **Settings** in the election's admin panel. You can also enable write-in candidates for individual races in the race editor.
+
+To reuse **Randomize Candidate Order** or **Confirm That Voter Read Instructions**, save them in [Election Manager Preferences](election_manager_preferences.md). Each new election starts with your choices. Changing either switch in a draft affects only that election.
 
 ## Quick reference
 
-| Setting | What it does | Default |
+| Setting | What it does | Site default |
 |---|---|---|
 | Randomize Candidate Order | Shuffles the candidate list each time a ballot is loaded | On |
 | Allow Voters To Edit Vote | Lets a voter replace their ballot while voting is open | Off |
@@ -30,13 +32,13 @@ When it's off, candidates appear in the order you arranged them in the race edit
 
 Two kinds of entries are never shuffled: a "None of the Above" option and the write-in section always stay at the bottom of the ballot, where voters expect them.
 
-This option is on by default. Turn it off only if your candidate order is meaningful in itself — for example, an ordered list of proposals.
+The site default is **On**. Choose **Off** to keep a meaningful sequence, such as proposals listed in agenda order.
 
 ## Confirm That Voter Read Instructions
 
 When this is on, each race's ballot appears **blurred** and cannot be marked until the voter ticks a checkbox labeled *"I have read the instructions"* beneath the ballot instructions. Once ticked, the ballot unblurs and the checkbox stays checked.
 
-The confirmation is per race — in a multi-race election, the voter confirms on each ballot page.
+The confirmation is per race. In a multi-race election, the voter confirms on each ballot page. With **Off** (the site default), voters still see the instructions and can mark their choices right away.
 
 This is worth enabling when your voters are new to the voting method. STAR, RCV, and Approval ballots each come with short instructions at the top of the ballot, and this checkbox makes sure voters at least pause on them before marking anything.
 
