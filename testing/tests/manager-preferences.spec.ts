@@ -21,6 +21,21 @@ async function select(page: Page, field: string, value: string) {
     await page.getByRole('option', { name: value, exact: true }).click();
 }
 
+test('a signed-out browser uses site defaults without requesting account preferences', async ({ page, context }) => {
+    await context.clearCookies();
+    const requests: string[] = [];
+    page.on('request', request => {
+        if (request.url().endsWith('/API/Me/manager-preferences')) requests.push(request.method());
+    });
+    await page.goto('/new_election');
+    await expect(page.locator('.wizard').getByText('Select the voting method', { exact: true })).toBeVisible();
+    await page.goto('/preferences');
+    await expect(page.getByRole('heading', { name: 'Election Manager Preferences' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Sign In', exact: true }).last()).toBeVisible();
+    await expect(page.getByRole('combobox', { name: 'Voting method' })).toHaveCount(0);
+    expect(requests).toEqual([]);
+});
+
 test('save preferences, apply them to new races and reset them independently', async ({ page }) => {
     const saved = await preferences(page);
     await page.goto('/preferences');
@@ -72,7 +87,7 @@ test('an unavailable or incompatible default requires a new choice', async ({ pa
     await expect(wizard.getByRole('button', { name: 'Approval Voting with 1 winner' })).toBeVisible();
 });
 
-test('saved choices reach the draft and new races without changing other elections', async ({ page }) => {
+test('saved choices reach the draft and new races', async ({ page, request }) => {
     await preferences(page, defaults);
     await page.goto('/new_election');
     const wizard = page.locator('.wizard');
@@ -83,14 +98,25 @@ test('saved choices reach the draft and new races without changing other electio
     await wizard.getByRole('textbox', { name: 'Candidate 2 Name' }).fill('Chocolate');
     await wizard.getByRole('textbox', { name: 'Candidate 2 Name' }).blur();
     await wizard.getByRole('button', { name: 'Next' }).last().click();
+    const created = page.waitForResponse(response =>
+        response.url().endsWith('/API/Elections') && response.request().method() === 'POST');
     await page.getByRole('button', { name: 'Customize in editor' }).click();
-    await page.getByRole('button', { name: 'Add Race' }).click();
-    await expect(page.getByRole('dialog').getByRole('button', { name: star })).toBeVisible();
-    await page.getByRole('dialog').getByRole('button', { name: 'Cancel' }).click();
-    await page.getByRole('link', { name: 'Settings' }).click();
-    const order = page.getByRole('switch', { name: /Randomize Candidate Order/ });
-    const confirm = page.getByRole('switch', { name: /Confirm That Voter Read/ });
-    await expect(order).toBeVisible();
-    await expect(order).not.toBeChecked();
-    await expect(confirm).not.toBeChecked();
+    const response = await created;
+    expect(response.ok()).toBeTruthy();
+    const { election } = await response.json();
+    try {
+        expect(election.races[0]).toMatchObject({ voting_method: 'STAR', num_winners: 1 });
+        await page.getByRole('button', { name: 'Add Race' }).click();
+        await expect(page.getByRole('dialog').getByRole('button', { name: star })).toBeVisible();
+        await page.getByRole('dialog').getByRole('button', { name: 'Cancel' }).click();
+        await page.getByRole('link', { name: 'Settings' }).click();
+        const order = page.getByRole('switch', { name: /Randomize Candidate Order/ });
+        const confirm = page.getByRole('switch', { name: /Confirm That Voter Read/ });
+        await expect(order).toBeVisible();
+        await expect(order).not.toBeChecked();
+        await expect(confirm).toBeVisible();
+        await expect(confirm).not.toBeChecked();
+    } finally {
+        await expect(await request.delete(`/API/Election/${election.election_id}`)).toBeOK();
+    }
 });

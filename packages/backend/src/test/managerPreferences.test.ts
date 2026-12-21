@@ -28,6 +28,7 @@ beforeEach(() => {
 test('saved choices follow the signed-in account and reset independently', async () => {
     await request(app).get(path).set('Cookie', alice).expect(200, {});
     await request(app).put(path).set('Cookie', alice).send(defaults).expect(200, defaults);
+    expect(replacePreferences).toHaveBeenCalledWith('alice', defaults);
     await request(app).get(path).set('Cookie', bob).expect(200, {});
     await request(app).put(path).set('Cookie', bob).send({ voting_method: 'Approval' }).expect(200);
     await request(app).get(path).set('Cookie', alice).expect('Cache-Control', /no-store/).expect(200, defaults);
@@ -35,6 +36,7 @@ test('saved choices follow the signed-in account and reset independently', async
     await request(app).put(path).set('Cookie', alice).send(partial).expect(200);
     await request(app).get(path).set('Cookie', alice).expect(200, partial);
     await request(app).put(path).set('Cookie', alice).send({}).expect(200);
+    expect(replacePreferences).toHaveBeenLastCalledWith('alice', {});
     await request(app).get(path).set('Cookie', alice).expect(200, {});
     await request(app).get(path).set('Cookie', bob).expect(200, { voting_method: 'Approval' });
 });
