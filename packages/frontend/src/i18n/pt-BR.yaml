@@ -342,6 +342,11 @@ manager_preferences:
   random_candidate_order_help: Desative para manter os candidatos na ordem em que você os cadastrou.
   require_instruction_confirmation: Confirmar leitura das instruções
   require_instruction_confirmation_help: Desative para exibir as instruções sem exigir que o eleitor marque uma caixa.
+  public_results: Mostrar resultados preliminares
+  public_results_help: Permita que qualquer pessoa com o link veja a apuração enquanto a votação estiver aberta.
+  is_public: Incluir a eleição na lista pública
+  is_public_help: A eleição aparecerá na lista enquanto a votação estiver aberta a todos.
+  visibility_help: No editor, as duas opções de visibilidade ficam desativadas por padrão. Enquetes criadas com “Publish Now” sempre mostram os resultados e ficam fora da lista pública.
   races: Novas disputas
   method: Método de votação
   winners: Número de vencedores

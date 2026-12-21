@@ -118,8 +118,8 @@ export const useEditRace = (
 
         setErrors(errors => ({ ...errors, ...newErrors }))
 
-        // NOTE: I'm passing the element as a function so that we can delay the query until the elements have been updated
-        scrollToElement(() => document.querySelectorAll('.Mui-error'))
+        // Don't move the form mid-click if the manager is already correcting a saved winner count.
+        if (!isValid) scrollToElement(() => document.querySelectorAll('.Mui-error'), { cancelOnUserInput: true })
 
         return isValid
     }

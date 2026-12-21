@@ -3,6 +3,7 @@ import type { ManagerPreferences } from '@equal-vote/star-vote-shared/domain_mod
 
 const defaults: ManagerPreferences = {
     random_candidate_order: false, require_instruction_confirmation: false,
+    public_results: true, is_public: true,
     voting_method: 'STAR', num_winners: 1,
 };
 
@@ -41,6 +42,8 @@ test('save preferences, apply them to new races and reset them independently', a
     await page.goto('/preferences');
     await select(page, 'Randomize Candidate Order', 'Off');
     await select(page, 'Confirm That Voter Read Instructions', 'Off');
+    await select(page, 'Show Preliminary Results', 'On');
+    await select(page, 'Make Election Publicly Searchable', 'On');
     await select(page, 'Voting method', 'STAR Voting');
     await page.getByRole('spinbutton', { name: 'Number of winners' }).fill('1');
     const save = page.getByRole('button', { name: 'Save preferences' });
@@ -59,12 +62,18 @@ test('save preferences, apply them to new races and reset them independently', a
     await expect(star).toBeVisible();
 
     await page.goto('/preferences');
+    await expect(page.getByRole('combobox', { name: 'Show Preliminary Results' })).toHaveText('On');
+    await expect(page.getByRole('combobox', { name: 'Make Election Publicly Searchable' })).toHaveText('On');
+    await select(page, 'Show Preliminary Results', 'Off');
+    await select(page, 'Make Election Publicly Searchable', 'Site default');
     await select(page, 'Voting method', 'Proportional STAR Voting');
     await expect(save).toBeDisabled();
     await select(page, 'Voting method', 'Site default');
     await save.click();
     await expect(page.getByText('Preferences saved.')).toBeVisible();
-    expect(saved()).toEqual({ random_candidate_order: false, require_instruction_confirmation: false, num_winners: 1 });
+    expect(saved()).toEqual({
+        random_candidate_order: false, require_instruction_confirmation: false, public_results: false, num_winners: 1,
+    });
     await page.getByRole('button', { name: 'Reset all' }).click();
     await save.click();
     await expect(page.getByText('Preferences saved.')).toBeVisible();
@@ -114,7 +123,11 @@ for (const labels of [
         await expect(wizard.getByText(labels.tooMany)).toBeVisible();
 
         await multi.click();
-        await wizard.getByRole('radio', { name: labels.single }).check();
+        await expect(multi).toBeHidden();
+        const single = wizard.getByRole('radio', { name: labels.single });
+        // Keep the first option clear of the sticky header after the form expands.
+        await single.evaluate(el => el.scrollIntoView({ block: 'center' }));
+        await single.check();
         await wizard.getByRole('radio', { name: labels.approval }).check();
         await expect(wizard.getByRole('button', { name: labels.summary })).toBeVisible();
         expect(saved()).toEqual({ voting_method: 'STAR', num_winners: 3 });
@@ -129,17 +142,47 @@ test('an unavailable or incompatible default requires a new choice', async ({ pa
     await expect(wizard.getByRole('button', { name: 'Approval Voting with 1 winner' })).toBeVisible();
 });
 
-test('saved choices reach the draft and new races', async ({ page, request }) => {
-    await preferences(page, defaults);
+async function startElection(page: Page) {
     await page.goto('/new_election');
     const wizard = page.locator('.wizard');
-    const star = /STAR Voting with 1 winner/;
-    await expect(wizard.getByRole('button', { name: star })).toBeVisible();
+    await expect(wizard.getByRole('button', { name: /STAR Voting with 1 winner/ })).toBeVisible();
     await wizard.getByRole('textbox', { name: 'Elected Office Title' }).fill('Ice cream tasting');
     await wizard.getByRole('textbox', { name: 'Candidate 1 Name' }).fill('Vanilla');
     await wizard.getByRole('textbox', { name: 'Candidate 2 Name' }).fill('Chocolate');
     await wizard.getByRole('textbox', { name: 'Candidate 2 Name' }).blur();
     await wizard.getByRole('button', { name: 'Next' }).last().click();
+}
+
+// Inspect the outgoing election without creating a permanent poll.
+async function submittedElection(page: Page, submit: () => Promise<void>) {
+    await page.route('**/API/Elections', route => route.fulfill({ json: { election: { election_id: 'test-poll' } } }));
+    const submission = page.waitForRequest(req => req.url().endsWith('/API/Elections') && req.method() === 'POST');
+    await submit();
+    return (await submission).postDataJSON().Election;
+}
+
+test('Publish Now keeps results visible and the poll unlisted', async ({ page }) => {
+    await preferences(page, { ...defaults, public_results: false, is_public: true });
+    await startElection(page);
+    const poll = await submittedElection(page, () => page.getByRole('button', { name: 'Publish Now' }).click());
+    expect(poll).toMatchObject({ owner_id: null, is_public: false, settings: { public_results: true } });
+});
+
+test('a multi-race draft can show results without opting into public search', async ({ page }) => {
+    await preferences(page, { public_results: true });
+    await page.goto('/new_election');
+    const wizard = page.locator('.wizard');
+    await wizard.getByRole('radio', { name: 'More than one' }).check();
+    await wizard.getByRole('textbox', { name: 'Title', exact: true }).fill('Two races');
+    const draft = await submittedElection(page, () => wizard.getByRole('button', { name: 'Next' }).first().click());
+    expect(draft).toMatchObject({
+        state: 'draft', races: [], is_public: false, settings: { public_results: true },
+    });
+});
+
+test('saved choices reach the draft and new races', async ({ page, request }) => {
+    const saved = await preferences(page, defaults);
+    await startElection(page);
     const created = page.waitForResponse(response =>
         response.url().endsWith('/API/Elections') && response.request().method() === 'POST');
     await page.getByRole('button', { name: 'Customize in editor' }).click();
@@ -148,8 +191,9 @@ test('saved choices reach the draft and new races', async ({ page, request }) =>
     const { election } = await response.json();
     try {
         expect(election.races[0]).toMatchObject({ voting_method: 'STAR', num_winners: 1 });
+        expect(election).toMatchObject({ is_public: true, settings: { public_results: true } });
         await page.getByRole('button', { name: 'Add Race' }).click();
-        await expect(page.getByRole('dialog').getByRole('button', { name: star })).toBeVisible();
+        await expect(page.getByRole('dialog').getByRole('button', { name: /STAR Voting with 1 winner/ })).toBeVisible();
         await page.getByRole('dialog').getByRole('button', { name: 'Cancel' }).click();
         await page.getByRole('link', { name: 'Settings' }).click();
         const order = page.getByRole('switch', { name: /Randomize Candidate Order/ });
@@ -158,6 +202,17 @@ test('saved choices reach the draft and new races', async ({ page, request }) =>
         await expect(order).not.toBeChecked();
         await expect(confirm).toBeVisible();
         await expect(confirm).not.toBeChecked();
+        const results = page.getByRole('switch', { name: /Show Preliminary Results/ });
+        const listing = page.getByRole('switch', { name: /Make Election Publicly Searchable/ });
+        await expect(results).toBeChecked();
+        await expect(listing).toBeChecked();
+        const edited = page.waitForResponse(`**/API/Election/${election.election_id}/edit`);
+        await listing.click();
+        expect((await edited).ok()).toBeTruthy();
+        await page.reload();
+        await expect(listing).not.toBeChecked();
+        await expect(results).toBeChecked();
+        expect(saved()).toEqual(defaults);
     } finally {
         await expect(await request.delete(`/API/Election/${election.election_id}`)).toBeOK();
     }

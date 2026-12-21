@@ -4,6 +4,8 @@ import { validVotingMethods, VotingMethod } from './Race';
 export interface ManagerPreferences {
     random_candidate_order?: boolean;
     require_instruction_confirmation?: boolean;
+    public_results?: boolean;
+    is_public?: boolean;
     num_winners?: number;
     voting_method?: VotingMethod;
 }
@@ -18,6 +20,8 @@ export function isManagerPreferences(input: unknown): input is ManagerPreference
         switch (key) {
             case 'random_candidate_order':
             case 'require_instruction_confirmation':
+            case 'public_results':
+            case 'is_public':
                 if (typeof value !== 'boolean') return false;
                 break;
             case 'num_winners':

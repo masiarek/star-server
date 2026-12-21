@@ -464,6 +464,11 @@ manager_preferences:
   random_candidate_order_help: Desactiva esta opción para mantener el orden en el que introduces los candidatos.
   require_instruction_confirmation: Confirmar lectura de instrucciones
   require_instruction_confirmation_help: Desactiva esta opción para mostrar las instrucciones sin exigir marcar una casilla.
+  public_results: Mostrar resultados preliminares
+  public_results_help: Permite que cualquier persona con el enlace vea el recuento mientras se vota.
+  is_public: Incluir la elección en la lista pública
+  is_public_help: La elección aparecerá en la lista mientras la votación esté abierta a todo el mundo.
+  visibility_help: En el editor, ambas opciones de visibilidad están desactivadas de forma predeterminada. Las encuestas creadas con «Publicar ahora» siempre muestran los resultados y quedan fuera de la lista pública.
   races: Nuevas contiendas
   method: Método de votación
   winners: Número de ganadores

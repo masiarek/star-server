@@ -1544,6 +1544,11 @@ manager_preferences:
   random_candidate_order_help: Turn off to keep candidates in the order you enter them.
   require_instruction_confirmation: Confirm That Voter Read Instructions
   require_instruction_confirmation_help: Turn off to show the instructions without requiring a checkbox.
+  public_results: Show Preliminary Results
+  public_results_help: Let anyone with the link see the running tally while voting is open.
+  is_public: Make Election Publicly Searchable
+  is_public_help: Include the election in the public list while voting is open to everyone.
+  visibility_help: Both visibility settings default to Off in the editor. Publish Now polls always show results and stay unlisted.
   races: New races
   method: Voting method
   winners: Number of winners

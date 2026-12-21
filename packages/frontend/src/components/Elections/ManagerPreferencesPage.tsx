@@ -42,7 +42,7 @@ function PreferencesForm() {
         }
     };
 
-    const choice = (key: 'random_candidate_order' | 'require_instruction_confirmation') => (
+    const choice = (key: 'random_candidate_order' | 'require_instruction_confirmation' | 'public_results' | 'is_public') => (
         <TextField select fullWidth label={t('manager_preferences.' + key)}
             value={String(draft[key] ?? '')} disabled={isPending}
             helperText={t('manager_preferences.' + key + '_help')}
@@ -59,6 +59,9 @@ function PreferencesForm() {
             <Typography variant="h6" component="h2">{t('manager_preferences.elections')}</Typography>
             {choice('random_candidate_order')}
             {choice('require_instruction_confirmation')}
+            {choice('public_results')}
+            {choice('is_public')}
+            <Typography variant="body2" color="text.secondary">{t('manager_preferences.visibility_help')}</Typography>
             <Divider />
             <Typography variant="h6" component="h2">{t('manager_preferences.races')}</Typography>
             <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2}>

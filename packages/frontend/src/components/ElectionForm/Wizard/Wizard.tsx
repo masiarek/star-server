@@ -149,13 +149,14 @@ const ElectionWizard = () => {
     }
 
     const onCustomize = async (electionToSubmit: NewElection) => {
+        // Only managed drafts can change visibility later. Publish Now polls
+        // have no owner to release hidden results or remove a public listing.
         const finalElection = {
             ...electionToSubmit,
+            is_public: preferences.is_public === true,
             settings: {
                 ...setVoterAuthenticationMode(electionToSubmit.settings, 'open_unique_cookie'),
-                // Preliminary results stay on for "Publish Now" polls, but elections
-                // customized in the editor start with them off.
-                public_results: false,
+                public_results: preferences.public_results === true,
             },
         };
         await onAddElection(finalElection, '/admin/build_ballot');

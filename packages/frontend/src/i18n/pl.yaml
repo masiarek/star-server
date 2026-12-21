@@ -517,6 +517,11 @@ manager_preferences:
   random_candidate_order_help: Wyłącz, aby zachować kolejność wpisywania kandydatów.
   require_instruction_confirmation: Potwierdzenie przeczytania instrukcji
   require_instruction_confirmation_help: Wyłącz, aby wyświetlać instrukcje bez konieczności zaznaczania pola.
+  public_results: Pokaż wyniki wstępne
+  public_results_help: Każdy, kto ma link, może sprawdzić bieżące wyniki w trakcie głosowania.
+  is_public: Pokaż wybory na publicznej liście
+  is_public_help: Wybory pojawią się na liście, dopóki głosowanie trwa i każdy może wziąć w nim udział.
+  visibility_help: W edytorze obie opcje widoczności są domyślnie wyłączone. Ankiety utworzone przez „Opublikuj teraz” zawsze pokazują wyniki i nie trafiają na publiczną listę.
   races: Nowe głosowania
   method: Metoda głosowania
   winners: Liczba zwycięzców
