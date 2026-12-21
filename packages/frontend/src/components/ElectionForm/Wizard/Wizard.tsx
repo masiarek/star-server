@@ -82,7 +82,7 @@ const MultiRaceTitleSection = ({ onCustomize }: { onCustomize: (election: NewEle
                 <TextField
                     multiline
                     fullWidth
-                    label="Description"
+                    label={t('race_form.description')}
                     value={election.description ?? ''}
                     minRows={3}
                     sx={{ mt: 1, mb: 1, boxShadow: 2 }}
@@ -95,7 +95,7 @@ const MultiRaceTitleSection = ({ onCustomize }: { onCustomize: (election: NewEle
                     disabled={!election.title.trim()}
                     onClick={() => onCustomize(election)}
                 >
-                    Next
+                    {t('wizard.next')}
                 </PrimaryButton>
             </Box>
         </Box>

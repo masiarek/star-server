@@ -41,7 +41,7 @@ export default function RaceForm({
     onCancel=() => {},
     dialogOpen=undefined,
 }: RaceFormProps) {
-    const {election} = useElection();
+    const {election, t} = useElection();
     const editRace = useEditRace(
         raceIndex == undefined ? null : election.races[raceIndex],
         0,
@@ -65,7 +65,7 @@ export default function RaceForm({
             {styling == 'Wizard' && <>
                 <InnerRaceForm {...editRace} allowWriteIns={false}/>
                 <Box sx={{ mt: 3, display: "flex", flexDirection: "row", justifyContent: "flex-end", gap: 1 }}>
-                    <PrimaryButton onClick={() => editRace.validateRace() && onConfirm(editRace.editedRace)}>Next</PrimaryButton>
+                    <PrimaryButton onClick={() => editRace.validateRace() && onConfirm(editRace.editedRace)}>{t('wizard.next')}</PrimaryButton>
                 </Box>
             </>}
         </>
@@ -137,7 +137,7 @@ const InnerRaceForm = ({setErrors, errors, editedRace, applyRaceUpdate, open=tru
         }
         const index = uiIndexToActualIndex(uiIndex);
         if (editedRace.candidates.length < 2) {
-            setErrors(prev => ({ ...prev, candidates: 'At least 2 candidates are required' }));
+            setErrors(prev => ({ ...prev, candidates: t('edit_race.errors.min_candidates') }));
             return;
         }
 
@@ -343,7 +343,7 @@ const TitleAndDescription = ({setErrors, errors, editedRace, applyRaceUpdate, op
             {showDescription && <>
                 <TextField
                     name="description"
-                    label="Description"
+                    label={t('race_form.description')}
                     disabled={isDisabled}
                     multiline
                     fullWidth

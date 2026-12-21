@@ -8,7 +8,7 @@ import { ID_LENGTHS, ID_PREFIXES, makeID } from '@equal-vote/star-vote-shared/ut
 import { useDeleteAllBallots } from '~/hooks/useAPI';
 
 export default function AddRace() {
-    const { election, updateElection, refreshElection, enqueueWrite } = useElection()
+    const { election, updateElection, refreshElection, enqueueWrite, t } = useElection()
     const { makeRequest: deleteAllBallots } = useDeleteAllBallots(election.election_id);
 
     const [open, setOpen] = useState(false);
@@ -35,7 +35,7 @@ export default function AddRace() {
             <PrimaryButton
                 onClick={() => setOpen(true)}
                 disabled={election.state!=='draft'}>
-                Add Race
+                {t('edit_race.add')}
             </PrimaryButton>
             {open && <WithManagerDefaults>
                 <RaceForm

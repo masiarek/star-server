@@ -79,6 +79,48 @@ test('a preferred method alone still lets the manager choose the winner count', 
     await expect(wizard.getByRole('button', { name: 'Ranked Robin with 1 winner' })).toBeVisible();
 });
 
+for (const labels of [
+    {
+        lang: 'pl', method: 'Metoda głosowania', star: 'STAR Voting', winners: 'Liczba zwycięzców',
+        save: 'Zapisz preferencje', create: 'Utwórz wybory', title: 'Nazwa stanowiska',
+        multi: 'STAR Voting – wybór 3 zwycięzców (system blokowy)', next: 'Dalej',
+        tooMany: 'Liczba zwycięzców nie może przekraczać liczby kandydatów.',
+        single: 'Jeden zwycięzca', approval: 'Approval Voting', summary: 'Approval Voting – 1 zwycięzca',
+    },
+    {
+        lang: 'es', method: 'Método de votación', star: 'Votación Estrella', winners: 'Número de ganadores',
+        save: 'Guardar preferencias', create: 'Crear elección', title: 'Cargo en disputa',
+        multi: 'Votación Estrella con 3 ganadores (en bloque)', next: 'Siguiente',
+        tooMany: 'No puede haber más ganadores que candidatos.',
+        single: 'Un ganador', approval: 'Voto Aprobatorio', summary: 'Voto Aprobatorio con 1 ganador',
+    },
+]) {
+    test(`save and override a three-winner default in ${labels.lang}`, async ({ page }) => {
+        const saved = await preferences(page);
+        await page.goto(`/preferences?lng=${labels.lang}`);
+        await select(page, labels.method, labels.star);
+        await page.getByRole('spinbutton', { name: labels.winners }).fill('3');
+        await page.getByRole('button', { name: labels.save }).click();
+        await page.getByRole('alert').getByRole('link', { name: labels.create }).click();
+
+        const wizard = page.locator('.wizard');
+        const multi = wizard.getByRole('button', { name: labels.multi });
+        await expect(multi).toBeVisible();
+        await wizard.getByRole('textbox', { name: labels.title }).fill('Board');
+        await wizard.locator('#candidate-name-1').fill('A');
+        await wizard.locator('#candidate-name-2').fill('B');
+        await wizard.locator('#candidate-name-2').blur();
+        await wizard.getByRole('button', { name: labels.next }).last().click();
+        await expect(wizard.getByText(labels.tooMany)).toBeVisible();
+
+        await multi.click();
+        await wizard.getByRole('radio', { name: labels.single }).check();
+        await wizard.getByRole('radio', { name: labels.approval }).check();
+        await expect(wizard.getByRole('button', { name: labels.summary })).toBeVisible();
+        expect(saved()).toEqual({ voting_method: 'STAR', num_winners: 3 });
+    });
+}
+
 test('an unavailable or incompatible default requires a new choice', async ({ page }) => {
     await preferences(page, { voting_method: 'STAR_PR', num_winners: 1 });
     await page.goto('/new_election');

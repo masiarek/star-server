@@ -373,7 +373,7 @@ keyword:
     candidates: kandydaci
     race: rywalizacja
     races: rywalizacje
-    race_title: nazwa wybieranego urzędu
+    race_title: Nazwa stanowiska
     ballot: karta do głosowania
     vote: głos
     votes: głosy
@@ -385,7 +385,7 @@ keyword:
     candidates: opcje
     race: pytanie
     races: pytania
-    race_title: tytuł pytania
+    race_title: Tytuł pytania
     ballot: odpowiedź
     vote: odpowiedź
     votes: odpowiedzi
@@ -401,6 +401,112 @@ keyword:
 
   # This is used in tables and charts
   total: Suma
+
+nav:
+  sign_in: Zaloguj się
+  greeting: Witaj, {{name}}
+  new_election: Utwórz wybory
+  build_ballot: Edytor karty
+  settings: Ustawienia
+  your_account: Twoje konto
+  my_elections: Moje wybory i ankiety
+  past_elections: Historia głosowania
+  logout: Wyloguj się
+
+wizard:
+  title: Utwórz wybory lub ankietę
+  next: Dalej
+  term_question: Co chcesz zorganizować?
+  multi_race_question: Ile głosowań lub pytań chcesz dodać?
+  single_race: Tylko jedno
+  multi_race: Więcej niż jedno
+  title_label: '{{race_title}}'
+  description_title: Opis (opcjonalnie)
+  add_races_later: Głosowania lub pytania dodasz później.
+  publish_confirm:
+    title: Opublikować teraz?
+    message: Chcesz od razu rozpocząć głosowanie czy dostosować ustawienia w edytorze? !tip(full_editor)
+    cancel: Dostosuj w edytorze
+    submit: Opublikuj teraz
+
+election_details:
+  title: Tytuł
+
+race_form:
+  description: Opis
+  description_title: Opis (opcjonalnie)
+
+edit_race:
+  add: Dodaj głosowanie
+  edit: Edytuj głosowanie
+  select_method: Wybierz metodę głosowania
+  family_question: Ilu ma być zwycięzców?
+  back: Wstecz
+  more_options: Więcej opcji
+  which_voting_method: Którą metodę głosowania wybierasz?
+  number_of_winners: Liczba zwycięzców
+  single_winner: Jeden zwycięzca
+  bloc_multi_winner: Wielu zwycięzców (system blokowy) !tip(bloc_multi_winner)
+  proportional_multi_winner: Wielu zwycięzców (system proporcjonalny) !tip(proportional_multi_winner)
+  summary:
+    single_winner: '{{method}} – 1 zwycięzca'
+    bloc_multi_winner: '{{method}} – wybór {{count}} zwycięzców (system blokowy)'
+    proportional_multi_winner: '{{method}} – wybór {{count}} zwycięzców (system proporcjonalny)'
+  errors:
+    title_required: Wpisz tytuł.
+    title_length: Tytuł musi mieć od 3 do 256 znaków.
+    description_length: Opis może mieć do 1000 znaków.
+    unique_title: Każde głosowanie musi mieć inny tytuł.
+    method_required: Wybierz metodę głosowania.
+    min_candidates: Dodaj co najmniej dwóch kandydatów.
+    too_many_winners: Liczba zwycięzców nie może przekraczać liczby kandydatów.
+    unique_candidates: Nazwy kandydatów muszą się różnić.
+    candidate_names: Wpisz nazwę każdego kandydata.
+  methods:
+    star:
+      description: Przyznaj każdemu kandydatowi od 0 do 5 gwiazdek.
+    star_pr:
+      description: Przyznaj od 0 do 5 gwiazdek. Miejsca zostaną przydzielone proporcjonalnie.
+    approval:
+      description: Zaznacz wszystkich kandydatów, których popierasz.
+    ranked_robin:
+      description: Uszereguj kandydatów według swoich preferencji.
+    rcv:
+      description: Uszereguj kandydatów według swoich preferencji.
+    stv:
+      description: Uszereguj kandydatów. Miejsca zostaną przydzielone proporcjonalnie.
+    choose_one:
+      description: Wybierz jednego kandydata.
+
+election_settings:
+  random_candidate_order: $t(manager_preferences.random_candidate_order) !tip(random_candidate_order)
+  require_instruction_confirmation: $t(manager_preferences.require_instruction_confirmation) !tip(require_instruction_confirmation)
+
+tips:
+  polls_vs_elections:
+    title: Wybory a ankieta
+    description: Zmieniają się tylko nazwy. W ankiecie są pytania i opcje, a w wyborach głosowania i kandydaci.
+  full_editor:
+    title: Dostosuj w edytorze
+    description: Po natychmiastowej publikacji głosowanie rozpocznie się od razu. Nie będzie można go edytować ani zamknąć. W edytorze możesz zapisać szkic, dodać głosowania i zmienić ustawienia karty.
+  random_candidate_order:
+    title: $t(manager_preferences.random_candidate_order)
+    description: Przy każdym otwarciu karty system losuje kolejność kandydatów.
+  require_instruction_confirmation:
+    title: $t(manager_preferences.require_instruction_confirmation)
+    description: Przed oddaniem głosu trzeba potwierdzić przeczytanie instrukcji.
+  bloc_multi_winner:
+    title: System blokowy
+    description: Przy obsadzaniu każdego miejsca ponownie liczy się głosy z tych samych kart, pomijając dotychczasowych zwycięzców.
+  proportional_multi_winner:
+    title: System proporcjonalny
+    description: Miejsca rozdziela się tak, aby różne grupy wyborców miały reprezentację proporcjonalną do swojego poparcia.
+  star:
+    description: Przyznaj kandydatom od 0 do 5 gwiazdek. Do automatycznej dogrywki przechodzi dwóch kandydatów z największą liczbą gwiazdek. Wygrywa ten, którego woli więcej osób.
+  approval:
+    description: Możesz poprzeć dowolną liczbę kandydatów. Wygrywa osoba z największym poparciem.
+  ranked_robin:
+    description: Kandydaci są porównywani parami na podstawie preferencji wyborców.
 
 manager_preferences:
   title: Preferencje organizatora wyborów

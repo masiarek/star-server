@@ -11,7 +11,7 @@ import TemporaryAccessWarning from '../TemporaryAccessWarning';
 import ElectionSettings from './ElectionSettings';
 import PublishAndShare from './PublishAndShare';
 
-const AdminPage = ({title, children}) => {
+const AdminPage = ({title, children}: {title: string, children: React.ReactNode}) => {
     const {election} = useElection();
     return <Box sx={{ width: '100%', maxWidth: 800, margin: 'auto', display: "flex", justifyContent: "flex-start", alignItems: "flex-start", flexDirection: "column", gap: 4 }}>
         <Box sx={{ml: 0, mr: 'auto'}}>
@@ -25,15 +25,16 @@ const AdminPage = ({title, children}) => {
 
 const Admin = () => {
     const { id } = useParams();
+    const { t } = useElection();
     return (
         <Container>
             <Routes>
                 <Route path='/' element={<AdminPage title='Admin Home'><AdminHome key={id}/></AdminPage>}/>
-                <Route path='/build_ballot' element={<AdminPage title='Build Ballot'><Races/></AdminPage>}/>
+                <Route path='/build_ballot' element={<AdminPage title={t('nav.build_ballot')}><Races/></AdminPage>}/>
                 <Route path='/voters' element={<AdminPage title='Manage Voters'><ViewElectionRolls /></AdminPage>} />
                 <Route path='/roles' element={<EditRoles />} />
                 <Route path='/writeins/:raceId' element={<WriteInApproval />} />
-                <Route path='/settings' element={<AdminPage title='Settings'><ElectionSettings/></AdminPage>} />
+                <Route path='/settings' element={<AdminPage title={t('nav.settings')}><ElectionSettings/></AdminPage>} />
                 <Route path='/publish' element={<AdminPage title='Publish & Share'><PublishAndShare/></AdminPage>} />
             </Routes>
         </Container>

@@ -41,7 +41,7 @@ export default function RaceDialog({
             onClose={onClose}
             scroll={'paper'}
             keepMounted>
-            <DialogTitle> Edit Race </DialogTitle>
+            <DialogTitle>{t('edit_race.edit')}</DialogTitle>
             <DialogContent ref={dialogContentRef}>
                 {children}
             </DialogContent>

@@ -17,13 +17,6 @@ type VotingMethodSelectorProps = Pick<ReturnType<typeof useEditRace>, 'editedRac
 };
 
 type MethodStep = 'unset' | 'family' | 'num_winners' | 'method' | 'done';
-const stepIndex = {
-    'unset': 0,
-    'family': 1,
-    'num_winners': 2,
-    'method': 3,
-    'done': 4
-};
 
 export default function VotingMethodSelector({election, editedRace, isDisabled, setErrors, errors, applyRaceUpdate, open}: VotingMethodSelectorProps) {
     const { t } = useSubstitutedTranslation();
@@ -88,7 +81,7 @@ export default function VotingMethodSelector({election, editedRace, isDisabled, 
 
     const FamilyPage = () => <>
         <Typography id="num-winners-label" gutterBottom component="p">
-            Single-Winner or Multi-Winner?
+            {t('edit_race.family_question')}
         </Typography>
         <RadioGroup
             aria-labelledby="method-family-radio-group"
@@ -159,15 +152,15 @@ export default function VotingMethodSelector({election, editedRace, isDisabled, 
         <Box sx={{ width: '100%', display: "flex", flexDirection: "row", justifyContent: "flex-end", gap: 1 }}>
             <SecondaryButton onClick={() => {
                 setMethodStep('family')
-            }}>Back</SecondaryButton>
+            }}>{t('edit_race.back')}</SecondaryButton>
             <PrimaryButton disabled={!Number.isInteger(Number(inputtedWinners)) || Number(inputtedWinners) < 2 || Number(inputtedWinners) > 100} onClick={() => {
                 chooseMethod(methodFamily, Number(inputtedWinners));
-            }}>Next</PrimaryButton>
+            }}>{t('wizard.next')}</PrimaryButton>
         </Box>
     </>
 
     const VotingMethodPage = () => <>
-        <Typography>Which Voting Method?</Typography>
+        <Typography>{t('edit_race.which_voting_method')}</Typography>
         <RadioGroup
             aria-labelledby="voting-method-radio-group"
             name="voter-method-radio-buttons-group"
@@ -192,7 +185,7 @@ export default function VotingMethodSelector({election, editedRace, isDisabled, 
                         <ExpandLess />
                     </IconButton>}
                 <Typography variant="body1" id={'more-options'} >
-                    More Options
+                    {t('edit_race.more_options')}
                 </Typography>
             </Box>
             <Box sx={{
@@ -220,44 +213,34 @@ export default function VotingMethodSelector({election, editedRace, isDisabled, 
         <Box sx={{ display: "flex", flexDirection: "row", justifyContent: "flex-end", gap: 1 }}>
             <SecondaryButton onClick={() => {
                 setMethodStep(methodFamily === 'single_winner' ? 'family' : 'num_winners')
-            }}>Back</SecondaryButton>
+            }}>{t('edit_race.back')}</SecondaryButton>
         </Box>
     </>
 
-    const pad = 0; // 30 // may add this back later
-
     return <Box>
-        <Typography variant='h6'>Voting method</Typography>
+        <Typography variant='h6'>{t('manager_preferences.method')}</Typography>
         {(methodStep === 'unset' || methodStep === 'done') && <UtilityButton onClick={() => setMethodStep('family')}>
-            {methodStep == 'unset' ? <>
-                <EditIcon sx={{scale: 1, mr: 1}}/> Select the voting method
-            </> : <>
-                <EditIcon sx={{scale: 1, mr: 1}}/>
-                {votingMethod == undefined ? '___' : t(`methods.${methodValueToTextKey[votingMethod]}.full_name`)} with&nbsp;
-                {editedRace.num_winners == undefined ? '___' : editedRace.num_winners}&nbsp;
-                {methodFamily == undefined || methodFamily == 'single_winner' ? '' : <>{t(`edit_race.${methodFamily}_adj`)}&nbsp;</>}
-                {methodFamily == 'single_winner'? 'winner' : 'winners'}
-            </>}
+            <EditIcon sx={{scale: 1, mr: 1}}/>
+            {methodStep === 'done' && votingMethod && methodFamily
+                ? t(`edit_race.summary.${methodFamily}`, {
+                    method: t(`methods.${methodValueToTextKey[votingMethod]}.full_name`),
+                    count: editedRace.num_winners,
+                })
+                : t('edit_race.select_method')}
         </UtilityButton>}
         <FormHelperText error sx={{ pl: 1}}>
             {errors.votingMethod}
         </FormHelperText>
 
-        <Box sx={{
-            position: 'relative',
-            height: {
-                xs: `${[0, 155, 120, showAllMethods? 472 : 331, -pad][stepIndex[methodStep]]+pad}px`,
-                sm: `${[0, 180, 122, showAllMethods? 407 : 287, -pad][stepIndex[methodStep]]+pad}px`,
-            },
-            transition: 'height 0.5s',
-        }}>
-            <TransitionBox absolute enabled={methodStep == 'family'}>
+        {/* Let the active step size the form as translated labels wrap. */}
+        <Box sx={{ position: 'relative' }}>
+            <TransitionBox absolute={methodStep !== 'family'} enabled={methodStep === 'family'}>
                 <FamilyPage/>
             </TransitionBox>
-            <TransitionBox absolute enabled={methodStep == 'num_winners'}>
+            <TransitionBox absolute={methodStep !== 'num_winners'} enabled={methodStep === 'num_winners'}>
                 <NumWinnersPage/>
             </TransitionBox>
-            <TransitionBox absolute enabled={methodStep == 'method'}>
+            <TransitionBox absolute={methodStep !== 'method'} enabled={methodStep === 'method'}>
                 <VotingMethodPage/>
             </TransitionBox>
         </Box>

@@ -17,8 +17,8 @@ election_home:
 
 # Ballot (ex. https://bettervoting.com/j87vqp/vote)
 ballot:
-  this_election_uses: Esta {{election}} usará el {{voting_method}} para eligir a {{spelled_count}} $t(winner.winner).
-  this_election_uses_draggable: Esta {{election}} usará el {{voting_method}} con papeletas arrastrables para eligir a {{spelled_count}} $t(winner.winner).
+  this_election_uses: En esta {{election}} se usará {{voting_method}} para elegir a {{spelled_count}} $t(winner.winner).
+  this_election_uses_draggable: En esta {{election}} se usará {{voting_method}} con boletas de arrastrar y soltar para elegir a {{spelled_count}} $t(winner.winner).
   instructions_checkbox: He leído las instrucciones
   learn_more: Aprender más sobre el {{voting_method}}
   previous: Anterior
@@ -124,7 +124,7 @@ share:
 
 # Number translations (used for {{spelled_count}})
 spelled_numbers:
-  1: uno
+  1: un
   2: dos
   3: tres
   4: cuatro
@@ -321,6 +321,8 @@ keyword:
     candidate: candidato
     candidates: candidatos
     race: contienda
+    races: contiendas
+    race_title: Cargo en disputa
     ballot: boleta
     vote: voto
 
@@ -330,6 +332,8 @@ keyword:
     candidate: opción
     candidates: opciones
     race: pregunta
+    races: preguntas
+    race_title: Título de la pregunta
     ballot: respuesta
     vote: respuesta
 
@@ -340,9 +344,116 @@ keyword:
   save: Guardar
   cancel: Cancelar
   submit: Enviar
+  close: Cerrar
 
   # This is used in tables and charts
   total: Total
+
+nav:
+  sign_in: Iniciar sesión
+  greeting: Hola, {{name}}
+  new_election: Crear elección
+  build_ballot: Editar boleta
+  settings: Configuración
+  your_account: Tu cuenta
+  my_elections: Mis elecciones y encuestas
+  past_elections: Historial de votaciones
+  logout: Cerrar sesión
+
+wizard:
+  title: Crear una elección o encuesta
+  next: Siguiente
+  term_question: ¿Qué término describe mejor tu situación?
+  multi_race_question: ¿Cuántas {{races}} tendrá tu {{election}}?
+  single_race: Solo una
+  multi_race: Más de una
+  title_label: '{{race_title}}'
+  description_title: Descripción (opcional)
+  add_races_later: Podrás añadir las {{races}} más adelante.
+  publish_confirm:
+    title: ¿Publicar ahora?
+    message: ¿Quieres publicar ahora o seguir configurando la {{election}} en el editor? !tip(full_editor)
+    cancel: Personalizar en el editor
+    submit: Publicar ahora
+
+election_details:
+  title: Título de la {{election}}
+
+race_form:
+  description: Descripción
+  description_title: Descripción (opcional)
+
+edit_race:
+  add: Añadir contienda
+  edit: Editar contienda
+  select_method: Elige el método de votación
+  family_question: ¿Uno o varios ganadores?
+  back: Atrás
+  more_options: Más opciones
+  which_voting_method: ¿Qué método de votación quieres usar?
+  number_of_winners: Número de ganadores
+  single_winner: Un ganador
+  bloc_multi_winner: Varios ganadores en bloque !tip(bloc_multi_winner)
+  proportional_multi_winner: Varios ganadores con reparto proporcional !tip(proportional_multi_winner)
+  summary:
+    single_winner: '{{method}} con 1 ganador'
+    bloc_multi_winner: '{{method}} con {{count}} ganadores (en bloque)'
+    proportional_multi_winner: '{{method}} con {{count}} ganadores (reparto proporcional)'
+  errors:
+    title_required: Escribe un título.
+    title_length: El título debe tener entre 3 y 256 caracteres.
+    description_length: La descripción admite hasta 1000 caracteres.
+    unique_title: Elige un título distinto para cada contienda.
+    method_required: Elige un método de votación.
+    min_candidates: Se necesitan al menos 2 candidatos.
+    too_many_winners: No puede haber más ganadores que candidatos.
+    unique_candidates: Los candidatos deben tener nombres distintos.
+    candidate_names: Escribe el nombre de cada candidato.
+  methods:
+    star:
+      description: Puntúa a cada candidato de 0 a 5 estrellas.
+    star_pr:
+      description: Puntúa de 0 a 5 estrellas para repartir los puestos de forma proporcional.
+    approval:
+      description: Marca a todos los candidatos que apruebes.
+    ranked_robin:
+      description: Ordena a los candidatos según tus preferencias.
+    rcv:
+      description: Ordena a los candidatos según tus preferencias.
+    stv:
+      description: Ordena a los candidatos para repartir los puestos de forma proporcional.
+    choose_one:
+      description: Elige a un solo candidato.
+
+election_settings:
+  random_candidate_order: $t(manager_preferences.random_candidate_order) !tip(random_candidate_order)
+  require_instruction_confirmation: $t(manager_preferences.require_instruction_confirmation) !tip(require_instruction_confirmation)
+
+tips:
+  polls_vs_elections:
+    title: Elección o encuesta
+    description: Solo cambia el vocabulario. Las encuestas tienen preguntas y opciones. Las elecciones tienen contiendas y candidatos.
+  full_editor:
+    title: Personalizar en el editor
+    description: Si publicas ahora, la votación se abrirá de inmediato y no podrás editarla ni cerrarla después. Usa el editor para guardar un borrador, añadir contiendas y configurar las opciones de la boleta.
+  random_candidate_order:
+    title: $t(manager_preferences.random_candidate_order)
+    description: Cambia el orden de los candidatos al cargar la boleta.
+  require_instruction_confirmation:
+    title: $t(manager_preferences.require_instruction_confirmation)
+    description: Cada votante debe confirmar que ha leído las instrucciones antes de marcar la boleta.
+  bloc_multi_winner:
+    title: Votación en bloque
+    description: Se cuentan las mismas boletas para cada puesto, excluyendo a quienes ya ganaron.
+  proportional_multi_winner:
+    title: Reparto proporcional
+    description: Los puestos se distribuyen para representar a distintos grupos de votantes según su apoyo.
+  star:
+    description: Puntúa a cada candidato de 0 a 5 estrellas. De los dos finalistas con más estrellas, gana quien tenga más votos en la ronda automática.
+  approval:
+    description: Puedes aprobar a varios candidatos. Gana quien reciba más aprobaciones.
+  ranked_robin:
+    description: Se comparan los candidatos por parejas según las preferencias de los votantes.
 
 manager_preferences:
   title: Preferencias del administrador electoral

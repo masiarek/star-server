@@ -436,6 +436,8 @@ keyword:
 nav:
   about: About Us
   new_election: Create Election
+  build_ballot: Build Ballot
+  settings: Settings
   greeting: Hello, {{name}}
   feedback: Feedback?
   your_account: Your Account
@@ -932,10 +934,12 @@ editable_ballots:
 race_form:
   candidates_title: '{{capital_candidates}}'
   description_title: Description (Optional)
+  description: Description
 
 # Landing Page -> New Election Wizard
 wizard:
   title: Create an Election or Poll
+  next: Next
 
   term_question: Which term best describes your situation?
 
@@ -1282,6 +1286,26 @@ voter_group_grid:
 
 # Admin Home -> Add/Edit Race
 edit_race:
+  add: Add Race
+  edit: Edit Race
+  select_method: Select the voting method
+  family_question: Single-Winner or Multi-Winner?
+  back: Back
+  more_options: More Options
+  summary:
+    single_winner: '{{method}} with 1 winner'
+    bloc_multi_winner: '{{method}} with {{count}} Bloc winners'
+    proportional_multi_winner: '{{method}} with {{count}} Proportional winners'
+  errors:
+    title_required: Title required
+    title_length: Title must be between 3 and 256 characters
+    description_length: Description must be 1000 characters or fewer
+    unique_title: Races must have unique titles
+    method_required: Must select a voting method
+    min_candidates: Must have at least 2 candidates
+    too_many_winners: Cannot have more winners than candidates
+    unique_candidates: Candidates must have unique names
+    candidate_names: Candidates must have names
   how_many_winners: How many winners?
   which_voting_method: Which Voting Method?
   number_of_winners: Number of winners

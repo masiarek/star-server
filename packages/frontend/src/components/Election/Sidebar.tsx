@@ -15,16 +15,16 @@ import BarChartIcon from '@mui/icons-material/BarChart';
 import { PrimaryButton, SecondaryButton } from '../styles';
 
 function useAdminPages() {
-    const { election } = useElection();
+    const { election, t } = useElection();
     const flags = useFeatureFlags();
     const id = election.election_id;
     const isDraft = election.state === 'draft';
     return [
         { label: 'Admin Home',        path: `/${id}/admin`,              icon: <HomeIcon/> },
-        { label: 'Build Ballot',      path: `/${id}/admin/build_ballot`, icon: <BallotIcon/> },
+        { label: t('nav.build_ballot'), path: `/${id}/admin/build_ballot`, icon: <BallotIcon/> },
         ...(flags.isSet('ELECTION_ROLES') ? [{ label: 'Edit Election Roles', path: `/${id}/admin/roles`, icon: <HomeIcon/> }] : []),
         { label: 'Manage Voters',     path: `/${id}/admin/voters`,       icon: <PeopleAltIcon/> },
-        { label: 'Settings',          path: `/${id}/admin/settings`,     icon: <SettingsIcon/> },
+        { label: t('nav.settings'),   path: `/${id}/admin/settings`,     icon: <SettingsIcon/> },
         { label: isDraft ? 'Preview Ballot' : 'Live Ballot',   path: `/${id}`,         icon: <PreviewIcon/> },
         { label: isDraft ? 'Preview Results' : 'Live Results', path: `/${id}/results`, icon: <BarChartIcon/> },
         { label: 'Publish & Share',   path: `/${id}/admin/publish`,      icon: <SendIcon/> },

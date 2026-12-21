@@ -36,7 +36,7 @@ export const useEditRace = (
     race_index: number,
     open=false,
 ) => {
-    const { election } = useElection()
+    const { election, t } = useElection()
     const preferences = useManagerDefaults();
     
     const [editedRace, setEditedRace] = useState(() => race ?? makeDefaultRace(preferences))
@@ -72,15 +72,15 @@ export const useEditRace = (
         const newErrors: RaceErrors = {}
 
         if (!editedRace.title) {
-            newErrors.raceTitle = 'Title required';
+            newErrors.raceTitle = t('edit_race.errors.title_required');
             isValid = false;
         }
         else if (editedRace.title.length < 3 || editedRace.title.length > 256) {
-            newErrors.raceTitle = 'Title must be between 3 and 256 characters';
+            newErrors.raceTitle = t('edit_race.errors.title_length');
             isValid = false;
         }
         if (editedRace.description && editedRace.description.length > 1000) {
-            newErrors.raceDescription = 'Description must be less than 1000 characters';
+            newErrors.raceDescription = t('edit_race.errors.description_length');
             isValid = false;
         }
         if (election.races.some(race => {
@@ -91,28 +91,28 @@ export const useEditRace = (
                 return false;
             }
         })) {
-            newErrors.raceTitle = 'Races must have unique titles';
+            newErrors.raceTitle = t('edit_race.errors.unique_title');
             isValid = false;
         }
         
         if (editedRace.voting_method === undefined || !editedRace.num_winners) {
-            newErrors.votingMethod = 'Must select a voting method'
+            newErrors.votingMethod = t('edit_race.errors.method_required');
             isValid = false;
         }        
 
         const numCandidates = editedRace.candidates.filter(candidate => candidate.candidate_name !== '').length
         const uniqueCandidates = new Set(editedRace.candidates.filter(candidate => candidate.candidate_name !== '').map(candidate => candidate.candidate_name))
         if (numCandidates < 2) {
-            newErrors.candidates = 'Must have at least 2 candidates';
+            newErrors.candidates = t('edit_race.errors.min_candidates');
             isValid = false;
         }else if (editedRace.num_winners > numCandidates) {
-            newErrors.candidates = 'Cannot have more winners than candidates';
+            newErrors.candidates = t('edit_race.errors.too_many_winners');
             isValid = false;
         }else if (numCandidates !== uniqueCandidates.size) {
-            newErrors.candidates = 'Candidates must have unique names';
+            newErrors.candidates = t('edit_race.errors.unique_candidates');
             isValid = false;
         }else if (editedRace.candidates.some(candidate => candidate.candidate_name === '')) {
-            newErrors.candidates = 'Candidates must have names';
+            newErrors.candidates = t('edit_race.errors.candidate_names');
             isValid = false;
         }
 

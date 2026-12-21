@@ -166,7 +166,7 @@ const Header = () => {
                 },
             ]
         },
-        createWizardNav('Create Election', isLandingPage),
+        createWizardNav(t('nav.new_election'), isLandingPage),
     ];
 
     return (
