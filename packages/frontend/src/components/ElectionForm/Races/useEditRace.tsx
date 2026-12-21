@@ -1,6 +1,8 @@
 import { useEffect } from 'react'
 import { useState } from "react"
 
+import { ManagerPreferences } from '@equal-vote/star-vote-shared/domain_model/ManagerPreferences';
+import { raceDefaults, useManagerDefaults } from '../../ManagerDefaults';
 import { scrollToElement } from '../../util';
 import useElection from '../../ElectionContextProvider';
 import { Race as iRace } from '@equal-vote/star-vote-shared/domain_model/Race';
@@ -15,12 +17,11 @@ export interface RaceErrors {
     votingMethod?: string,
 }
 
-export const makeDefaultRace = () => ({
+export const makeDefaultRace = (preferences: ManagerPreferences = {}) => ({
     title: '',
     description: '',
     race_id: '',
-    num_winners: undefined,
-    voting_method: undefined,
+    ...raceDefaults(preferences),
     candidates: [
         { 
             candidate_id: makeID(ID_PREFIXES.CANDIDATE, ID_LENGTHS.CANDIDATE),
@@ -36,8 +37,9 @@ export const useEditRace = (
     open=false,
 ) => {
     const { election } = useElection()
+    const preferences = useManagerDefaults();
     
-    const [editedRace, setEditedRace] = useState(race !== null ? race : makeDefaultRace())
+    const [editedRace, setEditedRace] = useState(() => race ?? makeDefaultRace(preferences))
     const [errors, setErrors] = useState({
         raceTitle: '',
         raceDescription: '',
@@ -46,7 +48,7 @@ export const useEditRace = (
     } as RaceErrors)
 
     useEffect(() => {
-        setEditedRace(race !== null ? race : makeDefaultRace())
+        setEditedRace(race ?? makeDefaultRace(preferences))
         setErrors({
             raceTitle: '',
             raceDescription: '',
@@ -62,7 +64,7 @@ export const useEditRace = (
     };
 
     const resetRace = () => setEditedRace(
-        makeDefaultRace()
+        makeDefaultRace(preferences)
     )
 
     const validateRace = () => {
@@ -93,7 +95,7 @@ export const useEditRace = (
             isValid = false;
         }
         
-        if (editedRace.voting_method === undefined) {
+        if (editedRace.voting_method === undefined || !editedRace.num_winners) {
             newErrors.votingMethod = 'Must select a voting method'
             isValid = false;
         }        

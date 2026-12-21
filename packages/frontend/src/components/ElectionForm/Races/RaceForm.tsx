@@ -314,7 +314,6 @@ const TitleAndDescription = ({setErrors, errors, editedRace, applyRaceUpdate, op
         <Typography variant='h6'>{t('wizard.title_label')}</Typography>
         <Box>
             <TextField
-                id={`race-title`}
                 disabled={isDisabled}
                 name="title"
                 label={t('wizard.title_label')}
@@ -343,7 +342,6 @@ const TitleAndDescription = ({setErrors, errors, editedRace, applyRaceUpdate, op
             </UtilityButton>
             {showDescription && <>
                 <TextField
-                    id={`race-description`}
                     name="description"
                     label="Description"
                     disabled={isDisabled}

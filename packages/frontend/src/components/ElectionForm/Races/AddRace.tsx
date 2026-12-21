@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Box } from "@mui/material"
 import { PrimaryButton } from '../../styles';
 import useElection from '../../ElectionContextProvider';
+import { WithManagerDefaults } from '../../ManagerDefaults';
 import RaceForm from './RaceForm';
 import { ID_LENGTHS, ID_PREFIXES, makeID } from '@equal-vote/star-vote-shared/utils/makeID';
 import { useDeleteAllBallots } from '~/hooks/useAPI';
@@ -36,13 +37,15 @@ export default function AddRace() {
                 disabled={election.state!=='draft'}>
                 Add Race
             </PrimaryButton>
-            <RaceForm
-                raceIndex={undefined}
-                onCancel={() => setOpen(false)}
-                onConfirm={async (editedRace) => (await onAddRace(editedRace) && setOpen(false))}
-                dialogOpen={open}
-                styling='Dialog'
-            />
+            {open && <WithManagerDefaults>
+                <RaceForm
+                    raceIndex={undefined}
+                    onCancel={() => setOpen(false)}
+                    onConfirm={async (editedRace) => (await onAddRace(editedRace) && setOpen(false))}
+                    dialogOpen={open}
+                    styling='Dialog'
+                />
+            </WithManagerDefaults>}
         </Box>
     )
 }

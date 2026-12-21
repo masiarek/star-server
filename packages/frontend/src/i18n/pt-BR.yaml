@@ -331,4 +331,25 @@ keyword:
   submit: Enviar
 
   # This is used in tables and charts
-  total: Total 
+  total: Total
+
+manager_preferences:
+  title: Preferências do organizador da eleição
+  user_settings: Configurações do usuário
+  description: Salve suas escolhas para novas eleições e disputas. Você pode ajustá-las em cada rascunho. As eleições existentes permanecem iguais.
+  elections: Novas eleições
+  random_candidate_order: Ordem aleatória dos candidatos
+  random_candidate_order_help: Desative para manter os candidatos na ordem em que você os cadastrou.
+  require_instruction_confirmation: Confirmar leitura das instruções
+  require_instruction_confirmation_help: Desative para exibir as instruções sem exigir que o eleitor marque uma caixa.
+  races: Novas disputas
+  method: Método de votação
+  winners: Número de vencedores
+  site_default: Padrão do site
+  on: 'Ativado'
+  off: 'Desativado'
+  reset: Restaurar padrões
+  save: Salvar preferências
+  saved: Preferências salvas.
+  incompatible: Escolha um método de votação disponível que aceite esse número de vencedores.
+  load_error: Não foi possível carregar as preferências. Recarregue a página para tentar novamente.

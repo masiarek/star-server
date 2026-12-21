@@ -401,3 +401,24 @@ keyword:
 
   # This is used in tables and charts
   total: Suma
+
+manager_preferences:
+  title: Preferencje organizatora wyborów
+  user_settings: Ustawienia użytkownika
+  description: Zapisz ustawienia dla nowych wyborów i głosowań. Możesz je zmieniać w każdym szkicu. Istniejące wybory pozostaną bez zmian.
+  elections: Nowe wybory
+  random_candidate_order: Losowa kolejność kandydatów
+  random_candidate_order_help: Wyłącz, aby zachować kolejność wpisywania kandydatów.
+  require_instruction_confirmation: Potwierdzenie przeczytania instrukcji
+  require_instruction_confirmation_help: Wyłącz, aby wyświetlać instrukcje bez konieczności zaznaczania pola.
+  races: Nowe głosowania
+  method: Metoda głosowania
+  winners: Liczba zwycięzców
+  site_default: Domyślne
+  on: 'Włączone'
+  off: 'Wyłączone'
+  reset: Przywróć domyślne
+  save: Zapisz preferencje
+  saved: Zapisano preferencje.
+  incompatible: Wybierz dostępną metodę głosowania odpowiednią dla tej liczby zwycięzców.
+  load_error: Nie udało się wczytać preferencji. Odśwież stronę, aby spróbować ponownie.

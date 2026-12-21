@@ -54,13 +54,13 @@ const truncName = (name: string, maxSize: number) => {
 interface TagObject{
   [key: string]: string
 }
-let ElectionsModel =  ServiceLocator.electionsDb();
+const ElectionsModel =  ServiceLocator.electionsDb();
 export async function getMetaTags(req: Request) : Promise<TagObject>  {
-  let parts = req.url.split('/');
+  const parts = req.url.split('/');
   let election:Election|null;
 
   // list copied from App.tsx
-  if(['', 'about', 'invitations', 'manage', 'vote_history', 'browse', 'sandbox'].includes(parts[1].split('?')[0])){
+  if(['', 'about', 'invitations', 'manage', 'preferences', 'vote_history', 'browse', 'sandbox'].includes(parts[1].split('?')[0])){
     election = null;
   }else{
     const electionID = (parts[1] == 'Election' ? parts[2] : parts[1])
@@ -71,10 +71,10 @@ export async function getMetaTags(req: Request) : Promise<TagObject>  {
     }
   }
 
-  let race = election?.races?.[0] ?? undefined;
-  let len = race?.candidates.length ?? 0;
-  let n_hidden = (len > 5) ? 1 : (5-len);
-  let n_cropped = (len > 5) ? 0 : (5-len);
+  const race = election?.races?.[0] ?? undefined;
+  const len = race?.candidates.length ?? 0;
+  const n_hidden = (len > 5) ? 1 : (5-len);
+  const n_cropped = (len > 5) ? 0 : (5-len);
 
   const sanitizeText = (text: string) => text ? sanitizeHtml(text, { allowedTags: [], allowedAttributes: {} }) : text;
 

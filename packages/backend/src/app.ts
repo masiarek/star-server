@@ -17,6 +17,7 @@ import { getMetaTags } from './Util';
 import swaggerUi from 'swagger-ui-express';
 import swagger from './OpenApi/swagger.json';
 
+import { managerPreferences } from './Controllers/User/managerPreferences';
 import { getUserToken, getUser } from './Controllers/User';
 import { sendGridWebhookController } from './Controllers/sendGridWebhookController';
 import asyncHandler from 'express-async-handler';
@@ -57,6 +58,9 @@ export default function makeApp() {
     // 500kb (up from the 100kb default) so bulk uploads of voters/ballots fit in a reasonably sized batch
     app.use(express.json({ limit: '500kb' }));
     //Routes
+    app.route('/API/Me/manager-preferences')
+        .get(getUser, asyncHandler(managerPreferences))
+        .put(getUser, asyncHandler(managerPreferences));
     app.use('/API', getUser, electionsRouter)
     app.use('/API', getUser, ballotRouter)
     app.use('/API', getUser, rollRouter)

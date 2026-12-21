@@ -1510,3 +1510,24 @@ time_zones:
     Europe/Kiev: Kiev
     America/Tegucigalpa: Tegucigalpa
     Pacific/Apia: Independent State of Samoa
+
+manager_preferences:
+  title: Election Manager Preferences
+  user_settings: User Settings
+  description: Save your usual choices for new elections and races. You can change them in each draft. Existing elections stay as they are.
+  elections: New elections
+  random_candidate_order: Randomize Candidate Order
+  random_candidate_order_help: Turn off to keep candidates in the order you enter them.
+  require_instruction_confirmation: Confirm That Voter Read Instructions
+  require_instruction_confirmation_help: Turn off to show the instructions without requiring a checkbox.
+  races: New races
+  method: Voting method
+  winners: Number of winners
+  site_default: Site default
+  on: 'On'
+  off: 'Off'
+  reset: Reset all
+  save: Save preferences
+  saved: Preferences saved.
+  incompatible: Choose an available voting method that works with this winner count.
+  load_error: Could not load your preferences. Reload the page to try again.

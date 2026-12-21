@@ -1,5 +1,6 @@
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
 import { ThemeContextProvider } from './theme'
+import ManagerPreferencesPage from './components/Elections/ManagerPreferencesPage'
 import Header from './components/Header'
 import Election from './components/Election/Election'
 import Sandbox from './components/Sandbox'
@@ -56,6 +57,7 @@ const App = () => {
               <Route path='/feedback' element={<Redirect href={FEEDBACK_URL}/>} />
               <Route path='/about' element={<About />} />
               <Route path='/invitations' element={<ElectionInvitations />} />
+              <Route path='/preferences' element={<ManagerPreferencesPage />} />
               <Route path='/manage' element={<ElectionsYouManage />} />
               <Route path='/vote_history' element={<ElectionsYouVotedIn />} />
                 <Route path='/vote-history' element={<Redirect href='/vote_history'/>} /> 

@@ -4,7 +4,17 @@ import { useEffect, useState } from "react";
 import { PrimaryButton, SecondaryButton, UtilityButton } from "~/components/styles";
 import { TransitionBox, useSubstitutedTranslation } from "~/components/util"
 import EditIcon from '@mui/icons-material/Edit';
-import { methodValueToTextKey } from "@equal-vote/star-vote-shared/domain_model/Race";
+import { preferenceMethods, useManagerDefaults } from '../../ManagerDefaults';
+import { methodValueToTextKey, type VotingMethod } from "@equal-vote/star-vote-shared/domain_model/Race";
+
+import type { IElectionContext } from "~/components/ElectionContextProvider";
+import type { useEditRace } from "./useEditRace";
+
+type VotingMethodSelectorProps = Pick<ReturnType<typeof useEditRace>, 'editedRace' | 'setErrors' | 'errors' | 'applyRaceUpdate'> & {
+    election: IElectionContext['election'];
+    isDisabled: boolean;
+    open: boolean;
+};
 
 type MethodStep = 'unset' | 'family' | 'num_winners' | 'method' | 'done';
 const stepIndex = {
@@ -15,35 +25,31 @@ const stepIndex = {
     'done': 4
 };
 
-export default ({election, editedRace, isDisabled, setErrors, errors, applyRaceUpdate, open}) => {
+export default function VotingMethodSelector({election, editedRace, isDisabled, setErrors, errors, applyRaceUpdate, open}: VotingMethodSelectorProps) {
     const { t } = useSubstitutedTranslation();
+    const votingMethod = editedRace.voting_method;
     const PR_METHODS = ['STV', 'STAR_PR'];
-    const [methodStep, innerSetMethodStep] = useState<MethodStep>(editedRace.voting_method == undefined? 'unset' : 'done');
-    // I have to have a non-undefined default to avoid warnings that slow down the UI
+    const defaults = useManagerDefaults();
+    const [useSavedMethod, setUseSavedMethod] = useState(!votingMethod);
+    const savedMethod = useSavedMethod ? preferenceMethods.find(method => method === defaults.voting_method) : undefined;
+    const startingStep: MethodStep = votingMethod ? 'done'
+        : editedRace.num_winners === 1 ? 'method'
+        : editedRace.num_winners || savedMethod ? 'family' : 'unset';
+    const [methodStep, innerSetMethodStep] = useState<MethodStep>(startingStep);
     const [inputtedWinners, setInputtedWinners] = useState(String(editedRace.num_winners ?? 1));
     const [showAllMethods, setShowAllMethods] = useState(false)
-    const [methodFamily, setMethodFamily] = useState(
-        editedRace.voting_method == undefined ? 
-            undefined
-        : (
-            editedRace.num_winners == 1 ?
-                'single_winner'
-                : (
-                    PR_METHODS.includes(editedRace.voting_method) ?
-                        'proportional_multi_winner'
-                        :
-                        'bloc_multi_winner'
-                )
-        )
+    const [methodFamily, setMethodFamily] = useState<string>(
+        editedRace.num_winners === 1 ? 'single_winner'
+        : !votingMethod ? undefined
+        : PR_METHODS.includes(votingMethod) ? 'proportional_multi_winner' : 'bloc_multi_winner'
     )
 
     useEffect(() => {
-        if(open){
-            setMethodStep(editedRace.voting_method == undefined? 'unset' : 'done')
-        }
+        if (open) innerSetMethodStep(startingStep);
     }, [open])
 
     const setMethodStep = (step: MethodStep) => {
+        if (step === 'done') setUseSavedMethod(false);
         setErrors({...errors, votingMethod: ''})
         applyRaceUpdate(race => {
             if(step == 'unset' || step == 'family'){
@@ -60,6 +66,16 @@ export default ({election, editedRace, isDisabled, setErrors, errors, applyRaceU
             innerSetMethodStep(step)
         }, 100);
     }
+
+    // A method saved alone can be applied after the manager chooses a compatible family.
+    const chooseMethod = (family: string, count: number) => {
+        const compatible = savedMethod && PR_METHODS.includes(savedMethod) === (family === 'proportional_multi_winner');
+        setMethodStep(compatible ? 'done' : 'method');
+        applyRaceUpdate(race => {
+            race.num_winners = count;
+            race.voting_method = compatible ? savedMethod : undefined;
+        });
+    };
 
     const MethodBullet = ({ value, disabled }: { value: string, disabled: boolean }) => <>
         <FormControlLabel value={value} disabled={disabled} control={
@@ -79,13 +95,16 @@ export default ({election, editedRace, isDisabled, setErrors, errors, applyRaceU
             name="method-family-radio-buttons-group"
             value={methodFamily}
             onChange={(e) => {
-                // HACK: calling setMethodStep first beacause only the final applyRaceUpdate will apply
-                setMethodStep(e.target.value === 'single_winner' ? 'method' : 'num_winners');
-                applyRaceUpdate(race => {
-                    race.num_winners = e.target.value === 'single_winner'? 1 : 2;
-                    setInputtedWinners('' + race.num_winners)
-                });
-                setMethodFamily(e.target.value)
+                const family = e.target.value;
+                setMethodFamily(family);
+                if (family === 'single_winner') {
+                    chooseMethod(family, 1);
+                } else {
+                    const count = defaults.num_winners > 1 ? defaults.num_winners : 2;
+                    setInputtedWinners(String(count));
+                    setMethodStep('num_winners');
+                    applyRaceUpdate(race => { race.num_winners = count; });
+                }
             }}
         >
             <FormControlLabel
@@ -141,8 +160,8 @@ export default ({election, editedRace, isDisabled, setErrors, errors, applyRaceU
             <SecondaryButton onClick={() => {
                 setMethodStep('family')
             }}>Back</SecondaryButton>
-            <PrimaryButton disabled={inputtedWinners == '' || parseInt(inputtedWinners) < 1} onClick={() => {
-                setMethodStep('method')
+            <PrimaryButton disabled={!Number.isInteger(Number(inputtedWinners)) || Number(inputtedWinners) < 2 || Number(inputtedWinners) > 100} onClick={() => {
+                chooseMethod(methodFamily, Number(inputtedWinners));
             }}>Next</PrimaryButton>
         </Box>
     </>
@@ -152,8 +171,8 @@ export default ({election, editedRace, isDisabled, setErrors, errors, applyRaceU
         <RadioGroup
             aria-labelledby="voting-method-radio-group"
             name="voter-method-radio-buttons-group"
-            value={editedRace.voting_method}
-            onChange={(e) => applyRaceUpdate(race => { race.voting_method = e.target.value; })}
+            value={votingMethod}
+            onChange={(e) => applyRaceUpdate(race => { race.voting_method = e.target.value as VotingMethod; })}
         >
             {methodFamily == 'proportional_multi_winner' ?
                 <MethodBullet value='STAR_PR' disabled={isDisabled} />
@@ -214,7 +233,7 @@ export default ({election, editedRace, isDisabled, setErrors, errors, applyRaceU
                 <EditIcon sx={{scale: 1, mr: 1}}/> Select the voting method
             </> : <>
                 <EditIcon sx={{scale: 1, mr: 1}}/>
-                {editedRace.voting_method == undefined ? '___' : t(`methods.${methodValueToTextKey[editedRace.voting_method]}.full_name`)} with&nbsp;
+                {votingMethod == undefined ? '___' : t(`methods.${methodValueToTextKey[votingMethod]}.full_name`)} with&nbsp;
                 {editedRace.num_winners == undefined ? '___' : editedRace.num_winners}&nbsp;
                 {methodFamily == undefined || methodFamily == 'single_winner' ? '' : <>{t(`edit_race.${methodFamily}_adj`)}&nbsp;</>}
                 {methodFamily == 'single_winner'? 'winner' : 'winners'}

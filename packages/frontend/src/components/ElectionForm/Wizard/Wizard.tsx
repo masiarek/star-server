@@ -14,8 +14,10 @@ import RaceForm from '../Races/RaceForm.js';
 import useConfirm from '../../ConfirmationDialogProvider.js';
 import useElection, { ElectionContextProvider } from '../../ElectionContextProvider.js';
 import WizardBasics from './WizardBasics.js';
+import { ManagerPreferences } from '@equal-vote/star-vote-shared/domain_model/ManagerPreferences';
+import { raceDefaults, useManagerDefaults, WithManagerDefaults } from '../../ManagerDefaults';
 
-export const makeDefaultElection = () => {
+export const makeDefaultElection = (preferences: ManagerPreferences = {}) => {
     const ids = [];
     for(let i = 0; i < 1; i++){
         ids.push(makeUniqueIDSync(
@@ -35,8 +37,7 @@ export const makeDefaultElection = () => {
         races: [ {
             title: '',
             race_id: '0',
-            num_winners: undefined,
-            voting_method: undefined,
+            ...raceDefaults(preferences),
             candidates: ids.map(id => ({
                 candidate_id: id,
                 candidate_name: ''
@@ -50,8 +51,8 @@ export const makeDefaultElection = () => {
             },
             ballot_updates: false,
             public_results: true,
-            random_candidate_order: true,
-            require_instruction_confirmation: false,
+            random_candidate_order: preferences.random_candidate_order ?? true,
+            require_instruction_confirmation: preferences.require_instruction_confirmation ?? false,
             draggable_ballot: false,
             term_type: 'election',
         }
@@ -101,13 +102,23 @@ const MultiRaceTitleSection = ({ onCustomize }: { onCustomize: (election: NewEle
     );
 };
 
-const Wizard = () => {
+const width = {xs: '300px', sm: '500px'};
+
+// Keep the landing page scroll target mounted while the account choices load.
+const Wizard = () => (
+    <Paper className="wizard" elevation={5} sx={{ width, margin: 'auto', overflow: 'clip' }}>
+        <WithManagerDefaults><ElectionWizard /></WithManagerDefaults>
+    </Paper>
+);
+
+const ElectionWizard = () => {
+    const preferences = useManagerDefaults();
     const authSession = useAuthSession();
     const defaultTempId = useMemo(() => makeID(ID_PREFIXES.VOTER, ID_LENGTHS.VOTER), []);
     const [tempID] = useCookie('temp_id', defaultTempId);
     const navigate = useNavigate()
     const { makeRequest: postElection } = usePostElection()
-    const [election, setElection] = useState<NewElection>(makeDefaultElection())
+    const [election, setElection] = useState<NewElection>(() => makeDefaultElection(preferences))
     const [multiRace, setMultiRace] = useState(false);
 
     const confirm = useConfirm();
@@ -168,8 +179,6 @@ const Wizard = () => {
         }
     }
 
-    const width = {xs: '300px', sm: '500px'};
-
     const pageSX = {
         display: 'flex',
         gap: 0,
@@ -186,28 +195,22 @@ const Wizard = () => {
     }
 
     return <ElectionContextProvider id={undefined} localElection={election} setLocalElection={setElection}>
-        <Paper className='wizard' elevation={5} sx={{
-            width: width,
-            margin: 'auto',
-            overflow: 'clip',
-        }}>
-            <Box sx={pageSX}>
-                <Typography variant='h5' color={'lightShade.contrastText'}>{t('wizard.title')}</Typography>
-                <WizardBasics multiRace={multiRace} setMultiRace={setMultiRace}/>
-                <Box sx={{ position: 'relative' }}>
-                    <TransitionBox absolute enabled={multiRace === true}>
-                        <MultiRaceTitleSection onCustomize={onCustomize} />
-                    </TransitionBox>
-                    <TransitionBox enabled={multiRace === false}>
-                        <RaceForm
-                            raceIndex={0}
-                            onConfirm={onNext}
-                            styling='Wizard'
-                        />
-                    </TransitionBox>
-                </Box>
+        <Box sx={pageSX}>
+            <Typography variant='h5' color={'lightShade.contrastText'}>{t('wizard.title')}</Typography>
+            <WizardBasics multiRace={multiRace} setMultiRace={setMultiRace}/>
+            <Box sx={{ position: 'relative' }}>
+                <TransitionBox absolute enabled={multiRace === true}>
+                    <MultiRaceTitleSection onCustomize={onCustomize} />
+                </TransitionBox>
+                <TransitionBox enabled={multiRace === false}>
+                    <RaceForm
+                        raceIndex={0}
+                        onConfirm={onNext}
+                        styling='Wizard'
+                    />
+                </TransitionBox>
             </Box>
-        </Paper>
+        </Box>
     </ElectionContextProvider>
 }
 

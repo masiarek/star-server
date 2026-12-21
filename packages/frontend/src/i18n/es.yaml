@@ -343,3 +343,24 @@ keyword:
 
   # This is used in tables and charts
   total: Total
+
+manager_preferences:
+  title: Preferencias del administrador electoral
+  user_settings: Configuración de usuario
+  description: Guarda tus preferencias para nuevas elecciones y contiendas. Puedes ajustarlas en cada borrador sin afectar a las elecciones existentes.
+  elections: Nuevas elecciones
+  random_candidate_order: Orden aleatorio de candidatos
+  random_candidate_order_help: Desactiva esta opción para mantener el orden en el que introduces los candidatos.
+  require_instruction_confirmation: Confirmar lectura de instrucciones
+  require_instruction_confirmation_help: Desactiva esta opción para mostrar las instrucciones sin exigir marcar una casilla.
+  races: Nuevas contiendas
+  method: Método de votación
+  winners: Número de ganadores
+  site_default: Predeterminado
+  on: 'Activado'
+  off: 'Desactivado'
+  reset: Restablecer todo
+  save: Guardar preferencias
+  saved: Preferencias guardadas.
+  incompatible: Elige un método disponible que admita ese número de ganadores.
+  load_error: No se pudieron cargar tus preferencias. Vuelve a cargar la página para intentarlo de nuevo.
