@@ -20,16 +20,20 @@ Si sueles organizar elecciones o encuestas parecidas, guarda tus preferencias un
 3. Elige las opciones que quieras reutilizar. Deja las demás en **Predeterminado**.
 4. Pulsa **Guardar preferencias**. Cuando aparezca el mensaje **Preferencias guardadas**, selecciona **Crear elección**.
 
-![Ambas opciones de la boleta están activadas. Se guardaron Votación Estrella y tres ganadores.](../images/election_manager_preferences_es.png){: width="552" }
+![Preferencias guardadas con las opciones de la boleta activadas, las de visibilidad desactivadas y tres ganadores por Votación Estrella.](../images/election_manager_preferences_es.png){: width="552" }
 
 ## Qué hace cada opción
 
-En **Nuevas elecciones**, elige cómo se mostrará la boleta.
+En **Nuevas elecciones**, elige cómo se mostrará la boleta y quién podrá encontrar la elección o ver los resultados.
 
 | Opción | Activado | Desactivado |
 | --- | --- | --- |
 | **Orden aleatorio de candidatos** | El orden se sortea cada vez que se carga la boleta. | Se conserva el orden en el que ingresaste los candidatos. |
 | **Confirmar lectura de instrucciones** | La boleta permanece borrosa hasta que el votante marque **He leído las instrucciones**. | Las instrucciones siguen visibles y se puede votar de inmediato. |
+| **Mostrar resultados preliminares** | Cualquier persona con el enlace puede ver el [recuento provisional (en inglés)](preliminary_results.md) mientras se vota. | Los resultados quedan ocultos durante la votación. |
+| **Incluir la elección en la lista pública** | La elección aparece en la lista mientras la votación esté abierta a todo el mundo. Las elecciones con lista de votantes no aparecen. | La elección queda fuera de la lista pública. Se puede seguir usando el enlace. |
+
+En los borradores nuevos, ambas opciones de visibilidad están desactivadas de forma predeterminada. Puedes cambiarlas en **Configuración** antes de publicar. Las encuestas creadas con **Publicar ahora** siempre muestran los resultados y quedan fuera de la lista pública.
 
 En **Nuevas contiendas**, elige el **Método de votación** y el **Número de ganadores**. Una contienda es una votación dentro de una elección, por ejemplo, para elegir a la persona que ocupará la tesorería. En una encuesta, cada pregunta es una contienda.
 

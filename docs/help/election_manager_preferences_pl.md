@@ -20,16 +20,20 @@ Jeśli często organizujesz podobne wybory lub ankiety, zapisz swoje ustawienia.
 3. Ustaw opcje, których chcesz używać ponownie. W pozostałych polach zostaw **Domyślne**.
 4. Wybierz **Zapisz preferencje**. Gdy pojawi się komunikat **Zapisano preferencje**, wybierz **Utwórz wybory**.
 
-![Obie opcje karty są włączone. Zapisano metodę STAR Voting i trzech zwycięzców.](../images/election_manager_preferences_pl.png){: width="552" }
+![Zapisane preferencje z włączonymi opcjami karty i wyłączonymi opcjami widoczności. Wybrano STAR Voting i trzech zwycięzców.](../images/election_manager_preferences_pl.png){: width="552" }
 
 ## Co oznaczają poszczególne ustawienia
 
-W sekcji **Nowe wybory** określ, jak będzie wyglądać karta do głosowania.
+W sekcji **Nowe wybory** określ wygląd karty oraz widoczność wyborów i wyników.
 
 | Ustawienie | Włączone | Wyłączone |
 | --- | --- | --- |
 | **Losowa kolejność kandydatów** | Przy otwieraniu karty system losuje kolejność kandydatów. | Kandydaci pojawiają się w kolejności wpisywania. |
 | **Potwierdzenie przeczytania instrukcji** | Karta pozostaje rozmyta, aż głosujący zaznaczy pole pod instrukcją. | Instrukcja jest widoczna i można od razu głosować. |
+| **Pokaż wyniki wstępne** | Każdy, kto ma link, może zobaczyć [bieżące wyniki (po angielsku)](preliminary_results.md) w trakcie głosowania. | Wyniki pozostają ukryte w trakcie głosowania. |
+| **Pokaż wybory na publicznej liście** | Wybory pojawiają się na liście, gdy głosowanie trwa i każdy może w nim uczestniczyć. Wybory z listą uprawnionych są pomijane. | Wybory nie pojawiają się na publicznej liście. Nadal można skorzystać z linku. |
+
+W nowych szkicach obie opcje widoczności są domyślnie wyłączone. Przed publikacją możesz je zmienić w sekcji **Ustawienia**. Ankiety utworzone przez **Opublikuj teraz** zawsze pokazują wyniki i nie trafiają na publiczną listę.
 
 W sekcji **Nowe głosowania** ustaw pola **Metoda głosowania** i **Liczba zwycięzców**. Jedno głosowanie to na przykład wybór skarbnika. W ankiecie każdemu pytaniu odpowiada osobne głosowanie.
 

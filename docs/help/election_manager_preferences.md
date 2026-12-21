@@ -19,16 +19,20 @@ If you usually run the same kind of election, save your choices once. BetterVoti
 3. Set the options you want to reuse. Leave the others at **Site default**.
 4. Select **Save preferences**. When you see **Preferences saved**, select **Create Election** to try them.
 
-![Both ballot options are on. STAR Voting and three winners are saved.](../images/election_manager_preferences_en.png){: width="552" }
+![Saved preferences with ballot options on, both visibility options off, and three STAR Voting winners.](../images/election_manager_preferences_en.png){: width="552" }
 
 ## What each setting does
 
-Under **New elections**, choose how voters see the ballot.
+Under **New elections**, choose how voters see the ballot and who can find the election or see results.
 
 | Setting | On | Off |
 | --- | --- | --- |
 | **Randomize Candidate Order** | Shuffle the candidates when the ballot loads. | Keep the order you entered. |
 | **Confirm That Voter Read Instructions** | Blur the ballot until the voter checks **I have read the instructions**. | Show the instructions and let the voter start immediately. |
+| **Show Preliminary Results** | Anyone with the link can see the [running tally](preliminary_results.md) during voting. | Keep results hidden during voting. |
+| **Make Election Publicly Searchable** | List the election while voting is open to everyone. Elections with a voter list stay unlisted. | Leave the election off the public list. People can still use the link. |
+
+Both visibility settings default to **Off** for new drafts in the editor. You can change either in **Settings** before publishing. **Publish Now** polls always show results and stay unlisted.
 
 Under **New races**, choose a **Voting method** and **Number of winners**. A race is one contest on the ballot, such as choosing a treasurer. In a poll, each question is a race.
 
