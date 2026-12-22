@@ -8,7 +8,11 @@ has_children: true
 
 # Developers
 
-Welcome Software Developer! Create an onboarding issue to get started. This will be your personal compainion walking you through our process. 
+Start with [How BetterVoting works](developers/0_architecture.md) to see where the code lives, trace a ballot and run a small STAR test. For a local development environment, follow the [setup guide](developers/1_local_setup.md).
+
+## Create an onboarding issue
+
+Your onboarding issue will guide you through the contribution process.
 
 1. Open <a href="https://github.com/Equal-Vote/bettervoting/issues" target="_blank">the BetterVoting issues page</a>
 1. Create "New Issue"
