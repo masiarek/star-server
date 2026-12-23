@@ -33,7 +33,7 @@ Being straight about the limits is part of the answer.
 
 **It does protect against** a bad actor looking up how a particular person voted. The identifying fields aren't hidden from them; they aren't sent at all.
 
-**It doesn't make you anonymous to yourself.** If you got an email receipt, that link shows you your own ballot. Anyone who gets into your email could see it too, so treat the receipt like any other private message.
+**It doesn't protect your inbox.** No email you get from BetterVoting shows how you voted. But your invitation contains your personal voting link, and so does your receipt if the organiser allows ballot updates. Anyone who can read those emails could vote in your place, or replace your vote while voting is open, so don't forward them.
 
 **It doesn't cover a very small electorate.** If a race has three voters and the result is 3–0, everyone knows how everyone voted. That's arithmetic, not a software failure, and no system can prevent it.
 

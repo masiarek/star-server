@@ -79,10 +79,14 @@ Write-ins are enabled **per race**, not per election: in the race editor, click 
 
 **What the voter sees:** below the candidate list, the ballot shows a *Write-in Candidates* box. The voter types a name, clicks **Add**, and the name appears as a new row on the ballot to be scored, ranked, or approved exactly like any listed candidate. 
 
-**How write-ins are counted:** write-in votes do **not** count automatically. After ballots come in, an administrator reviews the write-in names — click the pencil icon next to the race in the admin panel. The review table groups names that differ only in capitalization or surrounding spaces, shows how many ballots each name appeared on, and lets you:
+**How write-ins are counted:** write-in votes do **not** count automatically. After ballots come in, an administrator reviews the write-in names: open **Build Ballot** and click the **Manage Write-Ins** icon (a hand holding a pen) on the race. You can do this after the election is finalized, and after it closes. The review table groups names that differ only in capitalization or surrounding spaces, shows how many ballots each name appeared on, and lets you:
 
 - **Approve** a write-in, adding it to the results as a real candidate. Every score or ranking cast for that name (under any capitalization) then counts.
 - Set its **official name** — the display name used in results. Only capitalization changes are allowed, so "john smith" can become "John Smith".
-- Leave it unapproved — for example, misspellings you've merged elsewhere, ineligible people, or joke entries.
+- Leave it unapproved — for example, ineligible people or joke entries.
+
+Different spellings, such as "Jon Smith" and "John Smith", are separate rows and can't be combined.
+
+Click **Update** to save. Nothing changes in the results until you do.
 
 Ratings cast for write-ins that are not (or not yet) approved are excluded from the count, and the results page reports how many ratings were excluded. See [What does "write-in scores not counted" mean?](faq.md#write-in-scores-not-counted) for how to read that message.

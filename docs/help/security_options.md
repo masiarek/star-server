@@ -24,7 +24,7 @@ Using an email list is recommended as the most secure method. The flow will proc
 1. Finalize the election.
 1. Draft a message to your voters announcing the start of the election.
 1. BetterVoting will send voters an email with your message, as well as a button with their unique voting link.
-1. After voting voters receive a receipt in their email confirming that the ballot was counted, and giving them the option to view their ballot.
+1. After voting, voters receive a receipt in their email confirming that the ballot was received. It doesn't show how they voted. If you allow ballot updates, it also has a link for changing their vote.
 1. As voters fill out their ballot, you can track which voters have cast their ballot and which ones still need to vote. 
 1. You can send any number of email blasts during the election, and these can be filtered to only target voters who still need to vote.
 1. Once the election is complete you also use the email blast tool to notify voters of the results.

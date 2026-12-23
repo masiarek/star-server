@@ -34,7 +34,7 @@ The CSV is a cast vote record: **one row per ballot**, one column per candidate.
 
 | Column | Meaning |
 |---|---|
-| `ballot_id` | The ballot's unique ID — the same ID shown to the voter on their confirmation screen and email receipt |
+| `ballot_id` | The ballot's unique ID. Voters are never shown theirs: see [Ballot IDs aren't shared with voters](#ballot-ids-arent-shared-with-voters) |
 | `voter_group` | The voter's voter group; blank for No group |
 | One column per candidate | The voter's mark for that candidate (see below) |
 

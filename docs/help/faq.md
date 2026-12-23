@@ -27,4 +27,4 @@ A “score” in this context is one voter’s rating of one candidate. For exam
 - **The admin hasn’t reviewed write-ins yet.** Write-in candidates start unapproved and must be explicitly approved by an admin before they are included in results.
 - **The admin chose not to approve a write-in.** For example, joke entries or candidates who are ineligible may be intentionally excluded.
 
-If you are an election admin, you can review and approve write-in candidates from the admin panel by clicking the pencil icon next to any race with write-ins enabled.
+If you are an election admin, you can review and approve write-in candidates on the **Build Ballot** page: click the **Manage Write-Ins** icon (a hand holding a pen) on any race with write-ins enabled, tick **Approved** next to each name you accept, and click **Update**.

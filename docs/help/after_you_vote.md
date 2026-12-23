@@ -50,7 +50,7 @@ Once results are published, the page shows more than just the winner — includi
 
 What an organiser *can* see, in an election with a voter list, is **who has voted** — not how. That's what makes reminders to non-voters possible.
 
-Two limits worth knowing. If you got an email receipt, that link shows your own ballot, so anyone with access to your inbox could see it too. And in a very small race — three voters, a 3–0 result — everyone can work out everyone's vote by arithmetic. No system can prevent that.
+Two limits worth knowing. Your receipt doesn't show how you voted, but if the organiser allows ballot updates it contains your personal voting link, and anyone with access to your inbox could use that link to replace your vote while voting is open. And in a very small race — three voters, a 3–0 result — everyone can work out everyone's vote by arithmetic. No system can prevent that.
 
 ## Related
 
