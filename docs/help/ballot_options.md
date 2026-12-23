@@ -20,7 +20,7 @@ Several settings change what the ballot looks like and how voters interact with 
 | Set Number Of Rankings Allowed | Caps how many ranking columns a ranked ballot shows | 6 (choose 3–8) |
 | Write-in candidates (per race) | Lets voters add candidates who aren't on the ballot | Off |
 
-Randomized order, instruction confirmation, vote editing, and write-ins work with every voting method. The rank limit applies to every ranked method (RCV, STV, Ranked Robin); the drag-and-drop option applies to RCV races. The skipped-rank rule discussed at the end of this page affects RCV counting only.
+Randomized order, instruction confirmation, vote editing, and write-ins work with every voting method. The rank limit applies to every ranked method (RCV, STV, Ranked Robin); the drag-and-drop option applies to RCV races.
 
 ## Randomize Candidate Order
 
