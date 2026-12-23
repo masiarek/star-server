@@ -7,7 +7,7 @@ parent: BetterVoting Documentation
 
 # After You Vote
 
-You've submitted your ballot. This page answers the three things voters ask next.
+You've submitted your ballot. This page answers the things voters ask next.
 
 ## Can I change my vote?
 
@@ -43,6 +43,17 @@ That's up to the organiser too.
 **Some elections don't publish results publicly at all.** The organiser sees them and decides what to share. If you were expecting results and there's no link, ask them.
 
 Once results are published, the page shows more than just the winner — including how the count actually worked, round by round. If you want to understand *why* someone won rather than just who, that detail is worth reading.
+
+## Where can I find elections I've voted in?
+
+If you have a BetterVoting account, sign in, open the account menu (*"Hello, …"*) at the top of the page, and choose **Election Vote History**. It lists the elections you've voted in, and clicking one opens its page, where you can see the results if they've been published.
+
+An election appears there if you were signed in when you voted, or if the organiser invited you at the same email address your account uses. Either way, that address has to be verified.
+
+It shows **that** you voted, not **how**. BetterVoting doesn't show you your ballot again, there or anywhere else.
+
+{: .note }
+> **Something missing?** If you voted through a shared link without signing in, BetterVoting can't connect that vote to your account, so keep the link if you want to come back for the results. Archived elections are hidden until you tick *archived* in the **State** filter.
 
 ## Who can see how I voted?
 
