@@ -1,8 +1,9 @@
 ---
 layout: default
 title: How to Vote
-nav_order: 4
-parent: BetterVoting Documentation
+nav_order: 1
+parent: For Voters
+grand_parent: BetterVoting Documentation
 ---
 
 # How to Vote

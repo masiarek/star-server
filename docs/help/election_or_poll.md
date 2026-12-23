@@ -1,8 +1,9 @@
 ---
 layout: default
 title: Election or Poll?
-nav_order: 2
-parent: BetterVoting Documentation
+nav_order: 1
+parent: Setting Up Your Election
+grand_parent: Running an Election
 ---
 
 # Election or Poll?

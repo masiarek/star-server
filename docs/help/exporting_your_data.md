@@ -1,8 +1,9 @@
 ---
 layout: default
 title: Exporting Your Data
-nav_order: 12
-parent: BetterVoting Documentation
+nav_order: 4
+parent: Counting and Results
+grand_parent: Running an Election
 ---
 
 # Exporting Your Data

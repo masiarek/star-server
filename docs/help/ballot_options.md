@@ -1,8 +1,9 @@
 ---
 layout: default
 title: Ballot Options
-nav_order: 13
-parent: BetterVoting Documentation
+nav_order: 3
+parent: Setting Up Your Election
+grand_parent: Running an Election
 ---
 
 # Ballot Options

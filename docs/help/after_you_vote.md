@@ -1,8 +1,9 @@
 ---
 layout: default
 title: After You Vote
-nav_order: 5
-parent: BetterVoting Documentation
+nav_order: 2
+parent: For Voters
+grand_parent: BetterVoting Documentation
 ---
 
 # After You Vote

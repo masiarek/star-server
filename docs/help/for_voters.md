@@ -18,6 +18,13 @@ This section is for you if someone sent you a voting link — by email, text, QR
 4. **Keep your receipt.** If you were invited by email, or you're signed in to an account with a verified email address, you'll be emailed a ballot receipt. If the election allows ballot updates, the link in that receipt is how you change your vote later.
 5. **Come back for results.** The election page shows results when they're available — some elections show a running preliminary tally, others publish results only after voting closes.
 
+## More help for voters
+
+- [How to Vote](how_to_vote.md) — getting to your ballot and filling it in, for each voting method.
+- [After You Vote](after_you_vote.md) — changing your vote, checking that it counted, and when results appear.
+- [Is My Vote Secret?](is_my_vote_secret.md) — what the organiser can and can't see.
+- [Voting Problems](voter_troubleshooting.md) — error messages, missing emails, and links that don't work.
+
 ## Answers you may want after voting
 
 - [Preliminary Results](preliminary_results.md) — what other people can see while voting is still open, and why the numbers can change.

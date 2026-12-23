@@ -1,8 +1,9 @@
 ---
 layout: default
 title: Electing More Than One Winner
-nav_order: 7
-parent: BetterVoting Documentation
+nav_order: 3
+parent: Setting Up Your Election
+grand_parent: Running an Election
 ---
 
 # Electing More Than One Winner

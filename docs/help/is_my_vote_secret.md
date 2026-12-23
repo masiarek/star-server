@@ -1,8 +1,9 @@
 ---
 layout: default
 title: Is My Vote Secret?
-nav_order: 8
-parent: BetterVoting Documentation
+nav_order: 3
+parent: For Voters
+grand_parent: BetterVoting Documentation
 ---
 
 # Is My Vote Secret?

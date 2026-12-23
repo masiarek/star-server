@@ -1,8 +1,9 @@
 ---
 layout: default
 title: Voting Problems
-nav_order: 14
-parent: BetterVoting Documentation
+nav_order: 4
+parent: For Voters
+grand_parent: BetterVoting Documentation
 ---
 
 # Voting Problems

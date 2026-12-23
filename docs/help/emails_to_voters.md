@@ -1,8 +1,9 @@
 ---
 layout: default
 title: Emails to Voters
-nav_order: 15
-parent: BetterVoting Documentation
+nav_order: 7
+parent: Setting Up Your Election
+grand_parent: Running an Election
 ---
 
 # Emails to Voters

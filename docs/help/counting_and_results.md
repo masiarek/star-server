@@ -13,4 +13,5 @@ How votes are counted, how to read the results page, what you can share while vo
 
 - [Preliminary Results](preliminary_results.md) — showing a running tally while voting is open: what it changes for voters and admins.
 - [Ties](ties.md) — how BetterVoting breaks ties for each voting method, and how rare ties are.
+- [Exporting Your Data](exporting_your_data.md) — downloading the ballots and results, and what's left out on purpose.
 - [Hand Count](hand_count.md) — tallying a STAR Voting election by hand, for audits, recounts, or paper elections.
